@@ -1,0 +1,22 @@
+# Paw Town on Cloudflare (free plan). One Worker serves the game from public/ and the save API at /api/*.
+# Step-by-step setup is in DEPLOY.md.
+name = "paw-town"
+main = "api/index.js"
+compatibility_date = "2025-09-01"
+
+# The game reads /content/*.json, which lives outside public/: copy it in before each deploy.
+[build]
+command = "node api/deploy/copy-content.js"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "paw-town"
+database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+
+# Optional but recommended: set a secret called SETUP_CODE in the Cloudflare dashboard
+# (Worker > Settings > Variables and Secrets). First-run setup then asks for it, so nobody
+# else who finds the address can set up the family before you do.

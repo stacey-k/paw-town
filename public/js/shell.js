@@ -34,7 +34,7 @@
 
   function defaultFamily() {
     return {
-      sound: true, lockGamesUntilMissions: false,
+      version: 1, sound: true, lockGamesUntilMissions: false,
       children: {
         a: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo"], yearLevel: 1 },
         b: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo"], yearLevel: 3 }
@@ -170,6 +170,7 @@
   PT.onClick = function (e) {
     const go = e.target.closest("[data-go]");
     if (go) { PT.sfx("tap"); PT.go(go.dataset.go, go.dataset.args ? JSON.parse(go.dataset.args) : {}); return; }
+    if (e.target.closest("[data-signout]")) { PT.sfx("tap"); PT.signOut(); return; }
     const sp = e.target.closest("[data-say]");
     if (sp) PT.say(sp.dataset.say);
   };
@@ -193,11 +194,13 @@
     PT.go("hub");
   };
 
+  PT.signOut = function () { PT.child = null; PT.go("players"); };
+
   PT.screen("hub", () => {
     const s = PT.me();
     if (!s) return PT.screens.players.render();
     const tiles = PT.tiles.filter(t => !t.show || t.show());
-    return `<div class="top">${PT.backBtn("players", "← Players")}<div>${PT.coinsBar()}</div></div>
+    return `<div class="top"><button class="btn small" data-signout>← Players</button><div>${PT.coinsBar()}</div></div>
       <header class="hero"><h1>Hi ${PT.esc(s.profile.name)}!</h1>${PT.speakBtn(`Hi ${s.profile.name}! Where shall we go?`)}</header>
       <div class="hub-tiles">${tiles.map(t => `<button class="card hub-tile" data-go="${t.screen}"><span class="ico">${t.icon}</span><b>${PT.esc(t.label)}</b></button>`).join("")}</div>`;
   }, () => PT.sayIfOn(`Where shall we go?`));

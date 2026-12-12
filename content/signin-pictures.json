@@ -1,0 +1,14 @@
+{
+  "about": "The 9 pictures on the sign-in screen (contracts/api.md). A child's password is 3 of these, in order. Order here is the order on screen. Changing ids breaks existing picture passwords.",
+  "pictures": [
+    { "id": "moon", "emoji": "🌙", "label": "moon", "bg": "#cfd8ff" },
+    { "id": "apple", "emoji": "🍎", "label": "apple", "bg": "#ffd0cb" },
+    { "id": "boat", "emoji": "⛵", "label": "boat", "bg": "#c9ecff" },
+    { "id": "star", "emoji": "⭐", "label": "star", "bg": "#fff1b8" },
+    { "id": "fish", "emoji": "🐟", "label": "fish", "bg": "#c4f3ea" },
+    { "id": "tree", "emoji": "🌳", "label": "tree", "bg": "#d4f5c9" },
+    { "id": "car", "emoji": "🚗", "label": "car", "bg": "#ffd9b3" },
+    { "id": "ball", "emoji": "⚽", "label": "ball", "bg": "#e8e8e8" },
+    { "id": "cake", "emoji": "🎂", "label": "cake", "bg": "#ffd6ec" }
+  ]
+}

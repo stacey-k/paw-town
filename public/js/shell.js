@@ -15,7 +15,7 @@
     child: null,           // "a" | "b" while a child is playing
     screens: {},
     tiles: [],
-    hooks: { tick: [], signIn: [], save: [] },
+    hooks: { tick: [], signIn: [], save: [], firstScreen: [] },
     now: () => new Date()
   };
 
@@ -188,6 +188,8 @@
   PT.signIn = function (child) {
     PT.child = child;
     PT.hooks.signIn.forEach(h => h(child));
+    // a feature may claim the first screen after sign-in (e.g. Christmas morning); first one wins
+    for (const h of PT.hooks.firstScreen) { const s = h(child); if (s) return PT.go(s.screen || s, s.args || {}); }
     PT.go("hub");
   };
 
@@ -205,6 +207,7 @@
     PT.loadSaves();
     await PT.loadContent();
     root.document.addEventListener("click", PT.onClick);
+    if (canSpeak) root.document.body.classList.add("can-speak");
     setInterval(() => PT.hooks.tick.forEach(h => h(PT.now())), 60000);
     PT.go("players");
   };

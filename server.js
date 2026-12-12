@@ -4,6 +4,7 @@ const http = require("http"), fs = require("fs"), path = require("path"), os = r
 
 const PORT = Number(process.env.PORT) || 8080;
 const PUB = path.join(__dirname, "public");
+const CONTENT = path.join(__dirname, "content");
 const DATA = path.join(__dirname, "data");
 const SAVE = path.join(DATA, "save.json");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -36,8 +37,10 @@ http.createServer((req, res) => {
   if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "method not allowed");
   let rel; try { rel = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, "bad path"); }
   if (rel.endsWith("/")) rel += "index.html";
-  const file = path.join(PUB, rel);
-  if (file !== PUB && !file.startsWith(PUB + path.sep)) return send(res, 403, "forbidden");
+  // game content lives in content/ (outside public/); serve it at /content/ too
+  const base = rel.startsWith("/content/") ? CONTENT : PUB;
+  const file = path.join(base, base === CONTENT ? rel.slice("/content".length) : rel);
+  if (file !== base && !file.startsWith(base + path.sep)) return send(res, 403, "forbidden");
   fs.readFile(file, (err, buf) => err ? send(res, 404, "not found") : send(res, 200, buf, TYPES[path.extname(file).toLowerCase()] || "application/octet-stream"));
 }).listen(PORT, "0.0.0.0", () => {
   console.log("\n  Paw Town is running.\n\n  On this computer:   http://localhost:" + PORT);

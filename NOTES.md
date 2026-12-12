@@ -209,3 +209,55 @@ None needed. Optional nice-to-have: an `anchor` field on wearable items (e.g. ca
 4. **Emoji:** `food:christmas-pudding` 🍮, `paint:candy-cane` 🍬 (the bag and pickers show paints as a colour swatch anyway), `room:summer-beach` 🏖️, and `room:meadow` 🌼.
 
 New test: `isWorn` across two pets, for outfits and paint. `npm test` after the merge: 129 pass.
+---
+
+# Workstream L: Learning, arcade and grown-ups (`ws/learn`)
+
+## Built
+
+The old game's missions, rounds and arcade now run inside the shell with the v2 save. Coins go through `PT.addCoins`, everything else through `PT.update`. The temporary "Missions and games" tile is gone from `boot.js`, and `index.html` no longer loads `questions.js`, `core.js`, `art.js`, `world.js` or `arcade.js` (the new `world/` block stays). Every file is under 400 lines.
+
+- `public/js/learn/questions.js` (`PTBank`): the curriculum and question generators, moved from `public/js/questions.js`. The old file is now a one-line shim so `core.js`/`world.js` still load in `test/game.test.js`. The moved parts of `core.js`, `world.js` and `arcade.js` each have a one-line "moved to" comment.
+- `public/js/learn/logic.js` (`PTLearn`): pure rules, tested in Node. **`SETTINGS` is the one economy object**: round coins, perfect bonus, level up/down, mission bonus, streak bonus, story and tracing coins, the arcade daily cap (60), coins per arcade game, puzzle coins, adult hold time. Also: daily rollover, missions, rounds, streaks, the arcade cap, best scores, games lock, minutes and time limit, the tracing score.
+- `learn/rounds.js`: the **Missions** hub tile (order 40). Shows today's 3 missions (one maths, one reading/stories/writing, one other where the subjects allow; the same all day) and every activity on shelves, with level pips. Question rounds: 5 questions, read aloud, "build a word" tiles, praise, combo, results. Answers right first time go into `learning.stats`, and levels move up or down. Finishing all missions pays the bonus once a day. Day streak bonus. Quest-map stop banners.
+- **Bank by year level:** `yearLevel` 0 to 1 uses the younger activities and 2+ the older ones. `subjects` filters every activity, mission and shelf.
+- `learn/stories-data.js` + `learn/stories.js`: **Story time**. 4 stories per bank, NZ flavour (kiwi at night, beach with Nana, the lost jandal, the pōhutukawa; Waitomo glowworms, hāngī day, the wētā in the gumboot, a Wellington kite). Each sentence has its own 🔊, the whole story reads aloud on arrival, then 2 questions. Terry's answers are pictures. The best score is in `learning.best["story-<id>"]`.
+- `learn/tracing.js`: **Letter tracing** (younger bank). A big grey letter on a canvas. Trace with a finger, then tap Done. Checking is generous: on a 30x30 grid, at least 50% of the letter must be covered and at least 60% of the ink near it. After 3 tries the letter counts anyway, with no penalty. 4 letters per round, starting with s a t p i n and carrying on from where the child got to.
+- `learn/ui.js` (`PTUI`): the shared result screen (stars, coins, banners, a fact and a joke, all with 🔊), confetti, timers that stop when the screen changes, and `PTWorld.progress` calls (guarded).
+- `arcade/arcade.js` (`PTArcade`): the **Arcade** hub tile (order 50), a list in three shelves, and the game host. **Daily coin cap** through `save.daily.arcadeCoins` and `SETTINGS.arcadeDailyCap`, with a banner when it is reached. When `PT.family.lockGamesUntilMissions` is on, the arcade waits until today's missions are done and shows a "Go to missions" button.
+- `arcade/action.js`: the 5 canvas games, ported (Meteor maths, Sky gates, Catch it, Pet dash, Bop it). The pet is drawn from the active pet's species `art.base` when it exists, otherwise the child's face emoji.
+- `arcade/puzzles.js`: the puzzle room, ported (Memory/Maths match, Bubble pop, Feed Munch, Mini sudoku, Copy cat, Maze, Rocket race, Art pad).
+- `arcade/match.js`: **Fruit Smash**, in the style of Destructo Match. Tap a group of 2 or more touching fruit to clear it; tiles fall and empty columns slide left; a group scores n×(n−1), plus 50 for clearing the board. There is nothing to lose.
+- `arcade/snap.js`: **Snap**. Flip one card at a time and tap SNAP on a match. Jackson's deck matches times facts with their answers (3 × 4 = 12). No timer and no penalty for a wrong or missed snap.
+- `parent/parent.js`: the **Grown-ups** tile (order 95). The adult check is a press-and-hold for 3 seconds or a grown-up sum (e.g. 17 × 6 + 23); it lasts 10 minutes. Per child: rounds, streak, minutes today against the limit, missions today, coins, stars, perfect rounds, activities at level 3, and a per-subject table (right first time %, answered, rounds). Settings: daily time limit (no limit / 15 to 120 min), year level −/+, subjects (all 7), sound, games wait for missions. Changes go to `PT.family` + `PT.persist()`, then `PTPlatform.saveFamily()` when online.
+- `parent/pin.js`: when `PTPlatform` exists **and is online**, the check asks for the grown-up PIN (`checkPin`). If `checkPin` returns `null`, or the platform is offline, the simple check is used. Adds "New pictures for Terry/Jackson" (a 3-picture chooser using `PTPlatform.state.pictures` → `resetPictures`) and "Change PIN" (`changePin`).
+- `parent/timelimit.js`: `PT.hooks.tick` adds a minute to `save.daily.minutesPlayed` while a child is playing (not while the page is hidden, and not on the players, break or grown-ups screens). At the limit the child gets a gentle "Time for a break!" screen: everything is saved, a round or game in progress is allowed to finish and its result still shows, and the other child can still play.
+- `learn/learn.css`: styles for the new screens.
+
+## Tests
+
+- `test/learn.test.js` (53): the question generator tests ported from `game.test.js` (all levels, arithmetic, sudoku, maze), bank and subject filtering, missions (3 different, stable per day, bonus paid once, reset next day), round rewards and levels, streaks across month and leap-year edges, the **arcade coin cap** (reaches the cap exactly, then nothing, resets the next day), best scores, games lock, **time-limit counting** (per child, 0 = no limit, daily reset), the tracing score, Fruit Smash rules, Snap decks, story data.
+- `test/learn-shell.test.js` (6): every learn script loaded on the real shell in a VM. Checks the tile orders, that every game is registered for both banks, that the tick sends a child to the break screen only between activities, that new subjects are switched on for old settings, and the PIN fallback.
+- `test/game.test.js` keeps its pet, shop and art tests, still run against the old files.
+- `npm test`: 136 pass, 0 fail (after merging main).
+
+Played in headless Chromium at 820x1180 and 390x844: hub, Missions, a full round to the result, tracing (a rough stroke is gently refused), a story and its question, the arcade, Fruit Smash, Snap, Meteor maths, Memory match, the adult check (hold), Grown-ups, and the break screen. No horizontal overflow and no page errors. The only console error is the 404 from the platform's `/api/health` check on the local server.
+
+## Not built / open
+
+- Backup listing and restore on the Grown-ups screen: `PTPlatform` has no helper for it yet (the API has the endpoints). Platform: please add `PTPlatform.backups()` / `restore(id)` and I'll add the buttons.
+- Per-child read-aloud toggle on Grown-ups: not added. `PT.update` only changes the playing child's save.
+- The old badges, stickers, Trophy hall, bank and lucky wheel (old `world.js`) are not ported. They are not mine; the `bank` quest goal should be called by whoever ports the bank.
+- Stories are in a JS data file (`learn/stories-data.js`), because the shell only loads a fixed list of content files. They could move to `content/stories.json`.
+- Rocket race and Bop it keep their gentle on-screen timers (score only, nothing lost). Remove them if that is still too much for Terry.
+- Old saves: the shell's upgrade already carries learning levels and stats into `save.learning`, so earlier progress shows up.
+
+## Needs from others / contract changes wanted
+
+- **Shell (orchestrator):**
+  - Add `"stories", "writing"` to both children's `subjects` in `defaultFamily()`. Until then `parent.js` switches them on once at sign-in when the list is exactly the old five-subject default. Side effect: if a grown-up turns off exactly those two, they come back.
+  - Add a `PT.hooks.beforeGo` (or similar). `timelimit.js` wraps `PT.go` to redirect to the break screen; a hook would be cleaner.
+  - Add a shared `PT.rollDay(save)` for `save.daily`. I zero `arcadeCoins` and `minutesPlayed` when `daily.day` changes (`PTLearn.rollDaily`). If another workstream moves `daily.day` on first without zeroing them, yesterday's arcade coins would carry over.
+- **World:** progress calls use `PTWorld.progress(goal, amount, target)`: `school-round`, `subject-round` (target = subject, including `stories` and `writing`), `perfect-round`, `arcade-play` (target = game id) and `arcade-score` (amount = score, target = game id). New arcade game ids for quests: `x-smash`, `x-snap`.
+- **Pets:** arcade games draw `art/<species.art.base>` for the active pet. If you want a different picture (e.g. the `happy` mood), say so.
+- No contract changes needed. Learning uses only existing fields: `learning.*`, `daily.arcadeCoins`, `daily.minutesPlayed`, `learning.best` for story and game scores, and `learning.count.arcade/games/bonus/perfect`.

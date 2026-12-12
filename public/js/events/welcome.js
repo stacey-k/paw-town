@@ -13,11 +13,10 @@
     return !!first && first.state === "ready";
   }
 
-  PT.hooks.signIn.push(child => {
-    if (!shouldWelcome(child)) return;
+  PT.hooks.firstScreen.push(child => {
+    if (!shouldWelcome(child)) return null;
     shown[child] = PT.today();
-    // PT.signIn shows the hub straight after the hooks run; swap to the welcome before the page paints.
-    queueMicrotask(() => { if (PT.child === child) PT.go("christmas-welcome"); });
+    return "christmas-welcome";
   });
 
   const greetingFor = (ev, s) => `${s.profile.name}, ${ev.greeting || "Merry Christmas!"}`;

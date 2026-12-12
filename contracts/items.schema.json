@@ -1,0 +1,30 @@
+{
+  "$id": "paw-town/items.schema.json",
+  "title": "Every object in Paw Town: shop stock, prizes and things for pets and homes",
+  "type": "object",
+  "required": ["version", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "items": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["key", "name", "price", "rarity", "use"], "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "pattern": "^(food|toy|furn|paint|hat|eyes|extra|room|petpet|book|card):[a-z0-9][a-z0-9-]{0,39}$" },
+          "name": { "type": "string", "maxLength": 24 },
+          "price": { "type": "integer", "minimum": 0, "description": "0 = not sold in shops (prizes only)" },
+          "rarity": { "enum": ["common", "uncommon", "rare", "event"] },
+          "use": { "enum": ["eat", "play", "wear", "place", "paint", "read", "collect"] },
+          "care": { "type": "object", "additionalProperties": false, "description": "what using it does to the pet's care values",
+            "properties": { "hunger": { "type": "integer" }, "fun": { "type": "integer" }, "clean": { "type": "integer" }, "energy": { "type": "integer" } } },
+          "shop": { "type": "string", "description": "id of the NPC shop that sells it" },
+          "event": { "type": "string", "description": "id of the event it belongs to" },
+          "art": { "type": "string", "description": "path under public/art; an emoji fallback goes in emoji" },
+          "emoji": { "type": "string" },
+          "colour": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "paint items: the colour applied through the mask" }
+        }
+      }
+    }
+  }
+}

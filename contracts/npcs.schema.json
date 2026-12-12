@@ -1,0 +1,30 @@
+{
+  "$id": "paw-town/npcs.schema.json",
+  "title": "Characters who live in Paw Town",
+  "type": "object",
+  "required": ["version", "npcs"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "npcs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "name", "role", "place", "art", "lines"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,23}$" },
+          "name": { "type": "string", "maxLength": 20 },
+          "role": { "enum": ["shopkeeper", "quest-giver", "customer", "guide"] },
+          "place": { "type": "string", "description": "map place id where they stand, e.g. shop, school, arcade" },
+          "art": { "type": "object", "required": ["portrait"], "additionalProperties": false,
+            "properties": { "portrait": { "type": "string" }, "full": { "type": "string" } } },
+          "shop": { "type": "object", "required": ["tabs"], "additionalProperties": false, "description": "shopkeepers only",
+            "properties": { "tabs": { "type": "array", "items": { "enum": ["food", "toy", "furn", "paint", "hat", "eyes", "extra", "room", "rare"] } } } },
+          "lines": {
+            "type": "object", "required": ["hello"], "description": "situation to things they say; one is picked at random. Every line is read aloud, so keep each under 120 characters",
+            "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 120 } }
+          }
+        }
+      }
+    }
+  }
+}

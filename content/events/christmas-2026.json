@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "id": "christmas-2026",
+ "name": "Twelve days of Christmas",
+ "start": "2026-12-25",
+ "end": "2027-01-05",
+ "mapSkin": "maps/christmas.png",
+ "greeting": "Meri Kirihimete! Open a present every day for twelve days.",
+ "days": [
+  {
+   "day": "2026-12-25",
+   "prize": {
+    "coins": 25,
+    "items": [
+     "hat:santa"
+    ]
+   }
+  },
+  {
+   "day": "2026-12-26",
+   "prize": {
+    "coins": 15,
+    "items": [
+     "food:christmas-pudding"
+    ]
+   }
+  },
+  {
+   "day": "2026-12-27",
+   "prize": {
+    "coins": 20
+   }
+  },
+  {
+   "day": "2026-12-28",
+   "prize": {
+    "coins": 15,
+    "items": [
+     "furn:christmas-tree"
+    ]
+   }
+  },
+  {
+   "day": "2026-12-29",
+   "prize": {
+    "coins": 20,
+    "items": [
+     "food:pavlova"
+    ]
+   }
+  },
+  {
+   "day": "2026-12-30",
+   "prize": {
+    "coins": 25,
+    "items": [
+     "paint:candy-cane"
+    ]
+   }
+  },
+  {
+   "day": "2026-12-31",
+   "prize": {
+    "coins": 15
+   }
+  },
+  {
+   "day": "2027-01-01",
+   "prize": {
+    "coins": 20,
+    "items": [
+     "toy:bubble-bath"
+    ]
+   }
+  },
+  {
+   "day": "2027-01-02",
+   "prize": {
+    "coins": 15,
+    "items": [
+     "food:christmas-pudding"
+    ]
+   }
+  },
+  {
+   "day": "2027-01-03",
+   "prize": {
+    "coins": 20,
+    "items": [
+     "room:summer-beach"
+    ]
+   }
+  },
+  {
+   "day": "2027-01-04",
+   "prize": {
+    "coins": 25
+   }
+  },
+  {
+   "day": "2027-01-05",
+   "prize": {
+    "coins": 40,
+    "items": [
+     "extra:scarf"
+    ]
+   }
+  }
+ ],
+ "shopItems": [
+  "hat:santa",
+  "furn:christmas-tree",
+  "paint:candy-cane"
+ ]
+}

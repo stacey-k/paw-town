@@ -1,0 +1,28 @@
+{
+  "$id": "paw-town/quests.schema.json",
+  "title": "Daily quests the quest giver hands out",
+  "type": "object",
+  "required": ["version", "perDay", "quests"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "perDay": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "quests": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "giver", "ask", "goal", "count", "reward", "ages"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+          "giver": { "type": "string", "description": "npc id" },
+          "ask": { "type": "string", "maxLength": 120, "description": "what the NPC says, read aloud; {count} is replaced" },
+          "goal": { "enum": ["school-round", "subject-round", "perfect-round", "arcade-score", "arcade-play", "feed", "play", "bath", "sleep", "buy", "bank", "visit-place", "event-claim"] },
+          "target": { "type": "string", "description": "subject, game or place id the goal needs, when it needs one" },
+          "count": { "type": "integer", "minimum": 1, "maximum": 20 },
+          "reward": { "type": "object", "required": ["coins"], "additionalProperties": false,
+            "properties": { "coins": { "type": "integer", "minimum": 0 }, "items": { "type": "array", "items": { "type": "string" } }, "xp": { "type": "integer", "minimum": 0 } } },
+          "ages": { "type": "array", "minItems": 1, "items": { "enum": ["a", "b"] } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+ "version": 1,
+ "species": [
+  {
+   "id": "cat",
+   "label": "Cat",
+   "christmas": true,
+   "art": {
+    "base": "pets/cat/base.png",
+    "mask": "pets/cat/mask.png",
+    "moods": {
+     "happy": "pets/cat/happy.png",
+     "hungry": "pets/cat/hungry.png",
+     "excited": "pets/cat/excited.png"
+    },
+    "size": [
+     640,
+     768
+    ]
+   },
+   "anchors": {
+    "head": {
+     "x": 0.5,
+     "y": 0.16,
+     "w": 0.42
+    },
+    "eyes": {
+     "x": 0.5,
+     "y": 0.3,
+     "w": 0.36
+    },
+    "neck": {
+     "x": 0.5,
+     "y": 0.48,
+     "w": 0.4
+    },
+    "back": {
+     "x": 0.5,
+     "y": 0.55,
+     "w": 0.8
+    }
+   }
+  },
+  {
+   "id": "dog",
+   "label": "Dog",
+   "christmas": true,
+   "art": {
+    "base": "pets/dog/base.png",
+    "mask": "pets/dog/mask.png",
+    "moods": {
+     "happy": "pets/dog/happy.png",
+     "hungry": "pets/dog/hungry.png",
+     "excited": "pets/dog/excited.png"
+    },
+    "size": [
+     640,
+     768
+    ]
+   },
+   "anchors": {
+    "head": {
+     "x": 0.5,
+     "y": 0.16,
+     "w": 0.42
+    },
+    "eyes": {
+     "x": 0.5,
+     "y": 0.3,
+     "w": 0.36
+    },
+    "neck": {
+     "x": 0.5,
+     "y": 0.48,
+     "w": 0.4
+    },
+    "back": {
+     "x": 0.5,
+     "y": 0.55,
+     "w": 0.8
+    }
+   }
+  },
+  {
+   "id": "bunny",
+   "label": "Bunny",
+   "christmas": true,
+   "art": {
+    "base": "pets/bunny/base.png",
+    "mask": "pets/bunny/mask.png",
+    "moods": {
+     "happy": "pets/bunny/happy.png",
+     "hungry": "pets/bunny/hungry.png",
+     "excited": "pets/bunny/excited.png"
+    },
+    "size": [
+     640,
+     768
+    ]
+   },
+   "anchors": {
+    "head": {
+     "x": 0.5,
+     "y": 0.16,
+     "w": 0.42
+    },
+    "eyes": {
+     "x": 0.5,
+     "y": 0.3,
+     "w": 0.36
+    },
+    "neck": {
+     "x": 0.5,
+     "y": 0.48,
+     "w": 0.4
+    },
+    "back": {
+     "x": 0.5,
+     "y": 0.55,
+     "w": 0.8
+    }
+   }
+  },
+  {
+   "id": "fox",
+   "label": "Fox",
+   "christmas": true,
+   "art": {
+    "base": "pets/fox/base.png",
+    "mask": "pets/fox/mask.png",
+    "moods": {
+     "happy": "pets/fox/happy.png",
+     "hungry": "pets/fox/hungry.png",
+     "excited": "pets/fox/excited.png"
+    },
+    "size": [
+     640,
+     768
+    ]
+   },
+   "anchors": {
+    "head": {
+     "x": 0.5,
+     "y": 0.16,
+     "w": 0.42
+    },
+    "eyes": {
+     "x": 0.5,
+     "y": 0.3,
+     "w": 0.36
+    },
+    "neck": {
+     "x": 0.5,
+     "y": 0.48,
+     "w": 0.4
+    },
+    "back": {
+     "x": 0.5,
+     "y": 0.55,
+     "w": 0.8
+    }
+   }
+  },
+  {
+   "id": "bear",
+   "label": "Bear",
+   "christmas": true,
+   "art": {
+    "base": "pets/bear/base.png",
+    "mask": "pets/bear/mask.png",
+    "moods": {
+     "happy": "pets/bear/happy.png",
+     "hungry": "pets/bear/hungry.png",
+     "excited": "pets/bear/excited.png"
+    },
+    "size": [
+     640,
+     768
+    ]
+   },
+   "anchors": {
+    "head": {
+     "x": 0.5,
+     "y": 0.16,
+     "w": 0.42
+    },
+    "eyes": {
+     "x": 0.5,
+     "y": 0.3,
+     "w": 0.36
+    },
+    "neck": {
+     "x": 0.5,
+     "y": 0.48,
+     "w": 0.4
+    },
+    "back": {
+     "x": 0.5,
+     "y": 0.55,
+     "w": 0.8
+    }
+   }
+  }
+ ]
+}

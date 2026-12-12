@@ -1,0 +1,24 @@
+{
+  "$id": "paw-town/events.schema.json",
+  "title": "A date-ranged event such as Christmas",
+  "type": "object",
+  "required": ["version", "id", "name", "start", "end", "mapSkin", "days"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "name": { "type": "string" },
+    "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "mapSkin": { "type": "string", "description": "path under public/art for the festive map, or empty to keep the normal map" },
+    "greeting": { "type": "string", "maxLength": 120 },
+    "days": {
+      "type": "array", "description": "one daily prize per day of the event; a missed day can still be claimed later",
+      "items": { "type": "object", "required": ["day", "prize"], "additionalProperties": false,
+        "properties": { "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "prize": { "type": "object", "required": ["coins"], "additionalProperties": false,
+            "properties": { "coins": { "type": "integer", "minimum": 0 }, "items": { "type": "array", "items": { "type": "string" } } } } } }
+    },
+    "shopItems": { "type": "array", "description": "item keys sold only during the event", "items": { "type": "string" } }
+  }
+}

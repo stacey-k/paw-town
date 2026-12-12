@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "npcs": [
+  {
+   "id": "general-store",
+   "name": "Tilly",
+   "role": "shopkeeper",
+   "place": "shop",
+   "art": {
+    "portrait": "npcs/tilly-portrait.png",
+    "full": "npcs/tilly.png"
+   },
+   "shop": {
+    "tabs": [
+     "food",
+     "toy"
+    ]
+   },
+   "lines": {
+    "hello": [
+     "Kia ora! Fresh snacks today!",
+     "Hello again! Your pet looks hungry."
+    ],
+    "buy": [
+     "Great choice!",
+     "Enjoy that!"
+    ],
+    "short": [
+     "You need a few more coins for that one. School pays coins!"
+    ]
+   }
+  },
+  {
+   "id": "outfit-shop",
+   "name": "Bruno",
+   "role": "shopkeeper",
+   "place": "shop",
+   "art": {
+    "portrait": "npcs/bruno-portrait.png",
+    "full": "npcs/bruno.png"
+   },
+   "shop": {
+    "tabs": [
+     "hat",
+     "eyes",
+     "extra",
+     "paint",
+     "rare"
+    ]
+   },
+   "lines": {
+    "hello": [
+     "Looking sharp! Want to try something new?",
+     "The rare shelf changes every day."
+    ],
+    "buy": [
+     "Your pet will look amazing!"
+    ],
+    "short": [
+     "Save up a bit more and it's yours."
+    ]
+   }
+  },
+  {
+   "id": "home-shop",
+   "name": "Mabel",
+   "role": "shopkeeper",
+   "place": "shop",
+   "art": {
+    "portrait": "npcs/mabel-portrait.png",
+    "full": "npcs/mabel.png"
+   },
+   "shop": {
+    "tabs": [
+     "furn",
+     "room"
+    ]
+   },
+   "lines": {
+    "hello": [
+     "Let's make your pet's home cosy!"
+    ],
+    "buy": [
+     "That will look lovely in your room."
+    ],
+    "short": [
+     "Not quite enough coins yet."
+    ]
+   }
+  },
+  {
+   "id": "quest-giver",
+   "name": "Pip the postie",
+   "role": "quest-giver",
+   "place": "school",
+   "art": {
+    "portrait": "npcs/postie-portrait.png",
+    "full": "npcs/postie.png"
+   },
+   "lines": {
+    "hello": [
+     "I've got jobs for you today!",
+     "Ready for an adventure?"
+    ],
+    "done": [
+     "You did it! Here's your reward.",
+     "Brilliant work!"
+    ],
+    "waiting": [
+     "Keep going, you're nearly there!"
+    ]
+   }
+  }
+ ]
+}

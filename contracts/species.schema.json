@@ -1,0 +1,44 @@
+{
+  "$id": "paw-town/species.schema.json",
+  "title": "Pet species: art files, recolour mask and outfit anchor points",
+  "type": "object",
+  "required": ["version", "species"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "species": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "label", "christmas", "art", "anchors"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,23}$" },
+          "label": { "type": "string", "description": "the plain animal name shown to the kids, e.g. Fox. Pets have no species names of their own" },
+          "christmas": { "type": "boolean", "description": "in the Christmas release" },
+          "art": {
+            "type": "object", "required": ["base", "mask", "moods", "size"], "additionalProperties": false,
+            "description": "paths under public/art. base = the pet in its neutral colour; mask = white where paint applies, black elsewhere",
+            "properties": {
+              "base": { "type": "string", "pattern": "^pets/[a-z0-9-]+/[a-z0-9-]+\\.(png|webp)$" },
+              "mask": { "type": "string", "pattern": "^pets/[a-z0-9-]+/[a-z0-9-]+\\.(png|webp)$" },
+              "moods": { "type": "object", "required": ["happy"], "additionalProperties": { "type": "string", "pattern": "^pets/[a-z0-9-]+/[a-z0-9-]+\\.(png|webp)$" } },
+              "size": { "type": "array", "items": { "type": "integer", "minimum": 64 }, "minItems": 2, "maxItems": 2, "description": "width, height in px; every layer of this species shares it" }
+            }
+          },
+          "anchors": {
+            "type": "object", "required": ["head", "eyes", "neck", "back"], "additionalProperties": false,
+            "description": "where outfits sit, as fractions of the picture (0..1), and how wide an outfit should be as a fraction of the picture width",
+            "properties": {
+              "head": { "$ref": "#/$defs/anchor" }, "eyes": { "$ref": "#/$defs/anchor" }, "neck": { "$ref": "#/$defs/anchor" }, "back": { "$ref": "#/$defs/anchor" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "anchor": {
+      "type": "object", "required": ["x", "y", "w"], "additionalProperties": false,
+      "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 }, "w": { "type": "number", "minimum": 0.05, "maximum": 1.2 }, "rotate": { "type": "number", "minimum": -45, "maximum": 45 } }
+    }
+  }
+}

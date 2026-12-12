@@ -1,0 +1,30 @@
+{
+  "$id": "paw-town/family.schema.json",
+  "title": "Grown-up settings for the family, kept on the server, changed only with the parent PIN",
+  "type": "object",
+  "required": ["version", "sound", "lockGamesUntilMissions", "children"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "sound": { "type": "boolean" },
+    "lockGamesUntilMissions": { "type": "boolean" },
+    "children": {
+      "type": "object", "required": ["a", "b"], "additionalProperties": false,
+      "properties": { "a": { "$ref": "#/$defs/child" }, "b": { "$ref": "#/$defs/child" } }
+    },
+    "gifts": {
+      "type": "object", "description": "January", "required": ["maxCoinsPerDay", "approveOver"], "additionalProperties": false,
+      "properties": { "maxCoinsPerDay": { "type": "integer", "minimum": 0 }, "approveOver": { "type": "integer", "minimum": 0 } }
+    }
+  },
+  "$defs": {
+    "child": {
+      "type": "object", "required": ["dailyMinutes", "subjects", "yearLevel"], "additionalProperties": false,
+      "properties": {
+        "dailyMinutes": { "type": "integer", "minimum": 0, "maximum": 600, "description": "0 = no limit" },
+        "subjects": { "type": "array", "items": { "enum": ["maths", "spell", "puzzle", "science", "reo", "stories", "writing"] } },
+        "yearLevel": { "type": "integer", "minimum": 0, "maximum": 8 }
+      }
+    }
+  }
+}

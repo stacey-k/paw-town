@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "sound": true,
+ "lockGamesUntilMissions": false,
+ "children": {
+  "a": {
+   "dailyMinutes": 45,
+   "subjects": [
+    "maths",
+    "spell",
+    "puzzle",
+    "science",
+    "reo"
+   ],
+   "yearLevel": 1
+  },
+  "b": {
+   "dailyMinutes": 60,
+   "subjects": [
+    "maths",
+    "spell",
+    "puzzle",
+    "science",
+    "reo"
+   ],
+   "yearLevel": 3
+  }
+ },
+ "gifts": {
+  "maxCoinsPerDay": 50,
+  "approveOver": 100
+ }
+}

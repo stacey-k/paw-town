@@ -1,0 +1,87 @@
+{
+ "version": 2,
+ "child": "a",
+ "profile": {
+  "name": "Terry",
+  "face": "🦊",
+  "readAloud": true
+ },
+ "coins": 20,
+ "stars": 5,
+ "bank": 0,
+ "bankDay": "",
+ "pets": [
+  {
+   "id": "a-pet-1",
+   "name": "Sparkle",
+   "species": "cat",
+   "paint": "sky",
+   "outfit": {
+    "hat": "",
+    "eyes": "",
+    "extra": ""
+   },
+   "room": "meadow",
+   "furniture": [],
+   "care": {
+    "hunger": 60,
+    "fun": 70,
+    "clean": 80,
+    "energy": 80,
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+   },
+   "xp": 10,
+   "adopted": "2026-12-12"
+  }
+ ],
+ "activePet": 0,
+ "petSlots": 1,
+ "inventory": {
+  "toy:ball": 1,
+  "food:apple": 1
+ },
+ "learning": {
+  "levels": {},
+  "best": {},
+  "stats": {},
+  "count": {},
+  "rounds": 0,
+  "streak": 0,
+  "lastDay": "",
+  "missions": {
+   "day": "",
+   "done": {},
+   "bonus": false
+  }
+ },
+ "daily": {
+  "day": "",
+  "spin": "",
+  "toysPlayed": {},
+  "arcadeCoins": 0,
+  "minutesPlayed": 0
+ },
+ "quests": {
+  "day": "2026-12-12",
+  "active": [
+   {
+    "id": "feed-2",
+    "progress": 1,
+    "claimed": false
+   }
+  ]
+ },
+ "events": {
+  "christmas-2026": {
+   "claimed": [
+    "2026-12-25"
+   ]
+  }
+ },
+ "updatedAt": "2026-12-12T00:00:00.000Z",
+ "shop": {
+  "open": false,
+  "till": 0,
+  "stock": []
+ }
+}

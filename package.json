@@ -1,0 +1,16 @@
+{
+  "name": "paw-town",
+  "version": "1.0.0",
+  "description": "Paw Town: a pet world and learning game for Terry and Jackson, played in the browser.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "art": "node tools/list-art.js --all"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

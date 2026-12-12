@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "perDay": 3,
+ "quests": [
+  {
+   "id": "maths-2",
+   "giver": "quest-giver",
+   "ask": "Can you finish {count} maths rounds at school?",
+   "goal": "subject-round",
+   "target": "maths",
+   "count": 2,
+   "reward": {
+    "coins": 15
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "spell-2",
+   "giver": "quest-giver",
+   "ask": "Finish {count} spelling rounds for me, please!",
+   "goal": "subject-round",
+   "target": "spell",
+   "count": 2,
+   "reward": {
+    "coins": 15
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "perfect-1",
+   "giver": "quest-giver",
+   "ask": "Get every answer right first time in {count} round!",
+   "goal": "perfect-round",
+   "count": 1,
+   "reward": {
+    "coins": 20
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "feed-2",
+   "giver": "quest-giver",
+   "ask": "Your pet is peckish. Feed them {count} times today.",
+   "goal": "feed",
+   "count": 2,
+   "reward": {
+    "coins": 10
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "bath-1",
+   "giver": "quest-giver",
+   "ask": "Somebody needs a bath! Give your pet {count} bubble bath.",
+   "goal": "bath",
+   "count": 1,
+   "reward": {
+    "coins": 10
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "play-2",
+   "giver": "quest-giver",
+   "ask": "Play with your pet {count} times.",
+   "goal": "play",
+   "count": 2,
+   "reward": {
+    "coins": 10
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "arcade-3",
+   "giver": "quest-giver",
+   "ask": "Play {count} arcade games.",
+   "goal": "arcade-play",
+   "count": 3,
+   "reward": {
+    "coins": 10
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "meteor-5",
+   "giver": "quest-giver",
+   "ask": "Score {count} or more in Meteor maths.",
+   "goal": "arcade-score",
+   "target": "x-meteor",
+   "count": 5,
+   "reward": {
+    "coins": 15
+   },
+   "ages": [
+    "a"
+   ]
+  },
+  {
+   "id": "meteor-8",
+   "giver": "quest-giver",
+   "ask": "Score {count} or more in Meteor maths.",
+   "goal": "arcade-score",
+   "target": "x-meteor",
+   "count": 8,
+   "reward": {
+    "coins": 15
+   },
+   "ages": [
+    "b"
+   ]
+  },
+  {
+   "id": "bank-10",
+   "giver": "quest-giver",
+   "ask": "Save {count} coins in the bank.",
+   "goal": "bank",
+   "count": 10,
+   "reward": {
+    "coins": 5
+   },
+   "ages": [
+    "b"
+   ]
+  },
+  {
+   "id": "school-3",
+   "giver": "quest-giver",
+   "ask": "Finish {count} rounds at school.",
+   "goal": "school-round",
+   "count": 3,
+   "reward": {
+    "coins": 20,
+    "items": [
+     "food:apple"
+    ]
+   },
+   "ages": [
+    "a",
+    "b"
+   ]
+  }
+ ]
+}

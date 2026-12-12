@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "key": "paint:coral",
+   "name": "Coral",
+   "price": 0,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#ff7a66",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:sky",
+   "name": "Sky",
+   "price": 0,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#5aa4ff",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:mint",
+   "name": "Mint",
+   "price": 0,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#3fd08a",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:sunshine",
+   "name": "Sunshine",
+   "price": 20,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#ffc21f",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:grape",
+   "name": "Grape",
+   "price": 20,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#9a6bff",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:bubblegum",
+   "name": "Bubblegum",
+   "price": 20,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#ff79b4",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:snow",
+   "name": "Snow",
+   "price": 40,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#eef1f8",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:midnight",
+   "name": "Midnight",
+   "price": 40,
+   "rarity": "common",
+   "use": "paint",
+   "colour": "#4a4480",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:gold",
+   "name": "Gold",
+   "price": 250,
+   "rarity": "rare",
+   "use": "paint",
+   "colour": "#f2c94c",
+   "shop": "outfit-shop"
+  },
+  {
+   "key": "paint:candy-cane",
+   "name": "Candy cane",
+   "price": 0,
+   "rarity": "event",
+   "use": "paint",
+   "colour": "#e5383b",
+   "event": "christmas-2026"
+  },
+  {
+   "key": "food:apple",
+   "name": "Apple",
+   "price": 5,
+   "rarity": "common",
+   "use": "eat",
+   "care": {
+    "hunger": 25,
+    "fun": 5
+   },
+   "shop": "general-store",
+   "emoji": "🍎"
+  },
+  {
+   "key": "food:kiwifruit",
+   "name": "Kiwifruit",
+   "price": 5,
+   "rarity": "common",
+   "use": "eat",
+   "care": {
+    "hunger": 25,
+    "fun": 5
+   },
+   "shop": "general-store",
+   "emoji": "🥝"
+  },
+  {
+   "key": "food:sandwich",
+   "name": "Sandwich",
+   "price": 8,
+   "rarity": "common",
+   "use": "eat",
+   "care": {
+    "hunger": 40,
+    "fun": 5
+   },
+   "shop": "general-store",
+   "emoji": "🥪"
+  },
+  {
+   "key": "food:fish-and-chips",
+   "name": "Fish and chips",
+   "price": 10,
+   "rarity": "common",
+   "use": "eat",
+   "care": {
+    "hunger": 50,
+    "fun": 5
+   },
+   "shop": "general-store",
+   "emoji": "🍟"
+  },
+  {
+   "key": "food:pavlova",
+   "name": "Pavlova",
+   "price": 15,
+   "rarity": "common",
+   "use": "eat",
+   "care": {
+    "hunger": 60,
+    "fun": 5
+   },
+   "shop": "general-store",
+   "emoji": "🍰"
+  },
+  {
+   "key": "food:christmas-pudding",
+   "name": "Christmas pudding",
+   "price": 0,
+   "rarity": "event",
+   "use": "eat",
+   "care": {
+    "hunger": 60,
+    "fun": 10
+   },
+   "event": "christmas-2026",
+   "emoji": "🎄"
+  },
+  {
+   "key": "toy:ball",
+   "name": "Ball",
+   "price": 30,
+   "rarity": "common",
+   "use": "play",
+   "care": {
+    "fun": 25,
+    "energy": -10
+   },
+   "shop": "general-store",
+   "emoji": "⚽"
+  },
+  {
+   "key": "toy:teddy",
+   "name": "Teddy",
+   "price": 35,
+   "rarity": "common",
+   "use": "play",
+   "care": {
+    "fun": 20
+   },
+   "shop": "general-store",
+   "emoji": "🧸"
+  },
+  {
+   "key": "toy:bubble-bath",
+   "name": "Bubble bath",
+   "price": 12,
+   "rarity": "common",
+   "use": "play",
+   "care": {
+    "clean": 60,
+    "fun": 10
+   },
+   "shop": "general-store",
+   "emoji": "🛁"
+  },
+  {
+   "key": "hat:santa",
+   "name": "Santa hat",
+   "price": 0,
+   "rarity": "event",
+   "use": "wear",
+   "event": "christmas-2026",
+   "emoji": "🎅"
+  },
+  {
+   "key": "hat:party",
+   "name": "Party hat",
+   "price": 30,
+   "rarity": "common",
+   "use": "wear",
+   "shop": "outfit-shop",
+   "emoji": "🥳"
+  },
+  {
+   "key": "hat:crown",
+   "name": "Crown",
+   "price": 220,
+   "rarity": "rare",
+   "use": "wear",
+   "shop": "outfit-shop",
+   "emoji": "👑"
+  },
+  {
+   "key": "eyes:sunnies",
+   "name": "Sunnies",
+   "price": 50,
+   "rarity": "common",
+   "use": "wear",
+   "shop": "outfit-shop",
+   "emoji": "🕶️"
+  },
+  {
+   "key": "extra:scarf",
+   "name": "Scarf",
+   "price": 30,
+   "rarity": "common",
+   "use": "wear",
+   "shop": "outfit-shop",
+   "emoji": "🧣"
+  },
+  {
+   "key": "furn:bed",
+   "name": "Bed",
+   "price": 70,
+   "rarity": "common",
+   "use": "place",
+   "care": {
+    "energy": 40
+   },
+   "shop": "home-shop",
+   "emoji": "🛏️"
+  },
+  {
+   "key": "furn:christmas-tree",
+   "name": "Christmas tree",
+   "price": 0,
+   "rarity": "event",
+   "use": "place",
+   "event": "christmas-2026",
+   "emoji": "🎄"
+  },
+  {
+   "key": "room:meadow",
+   "name": "Meadow",
+   "price": 0,
+   "rarity": "common",
+   "use": "place",
+   "shop": "home-shop"
+  },
+  {
+   "key": "room:summer-beach",
+   "name": "Summer beach",
+   "price": 0,
+   "rarity": "event",
+   "use": "place",
+   "event": "christmas-2026"
+  }
+ ]
+}

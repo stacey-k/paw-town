@@ -8,13 +8,17 @@ Upright cartoon animals in the spirit of 2000s web pet games: oversized heads, b
 
 Species have no names of their own. They are plain animals (cat, dog, bunny, fox and bear for Christmas); each child adopts a pet and names it.
 
-## How pets are made
+## How pets are made (lean plan: free daily limit)
 
-1. Concepts: four options per species from the style prompt; S picks one (gate A).
-2. Base: the chosen design regenerated front-on in a pale neutral colour, background removed. Saved as `public/art/pets/<species>/base.png`.
-3. Moods: happy, hungry and excited versions made with the AI image editor from the base, so the pet stays identical.
-4. Mask: `mask.png`, white where paint applies. The game recolours the base through the mask for every paint brush, keeping shading and outline.
-5. Outfits: hats, glasses and extras generated as separate cut-outs, placed with the anchor points in `content/species.json`.
+Hugging Face's free GPU allowance gives about 8 pictures a day, so the game is built to need as few as possible.
+
+1. Concept: one design per species, S approves (gate A).
+2. Base: the approved concept, cut out locally with `tools/art/cutout.py` (no GPU needed). Saved as `public/art/pets/<species>/base.png`.
+3. Mask: `tools/art/make-mask.py` finds the main fur colour and writes `mask.png`. The game recolours the base through the mask for every paint brush, keeping shading and outline, so paints cost no pictures.
+4. Moods: only the face changes. Hungry and excited are made with the image editor from the base (2 pictures per species); until they exist the game uses the happy base.
+5. Outfits: one cut-out per item, placed with the anchors in `content/species.json`.
+
+The daily order of what to generate is in `ART-QUEUE.md`.
 
 ## Gates
 

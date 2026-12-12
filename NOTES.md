@@ -24,7 +24,7 @@
 
 ## Tests
 
-`api/test/*.test.js` (picked up by `npm test`): 34 new tests covering sign-in success/failure/lockout, token expiry, save round trip, stale write, schema rejection, throttle, future clock, backup pruning and restore, PIN and family, generated-file drift, the schema checker matching `test/helpers/schema.js`, and `sync.js` running in Node against the real Worker (offline fallback, pull onto a new device, push, stale push, checkPin online/offline, saveFamily). `npm test`: 90 pass, 0 fail. (Node prints one "SQLite is experimental" warning; harmless.)
+`api/test/*.test.js` (picked up by `npm test`): 33 new tests covering sign-in success/failure/lockout, token expiry, save round trip, stale write, schema rejection, throttle, future clock, backup pruning and restore, PIN and family, generated-file drift, the schema checker matching `test/helpers/schema.js`, and `sync.js` running in Node against the real Worker (offline fallback, pull onto a new device, push, stale push, checkPin online/offline, saveFamily). `npm test`: 90 pass, 0 fail. (Node prints one "SQLite is experimental" warning; harmless.)
 
 Played in headless Chromium at 820x1180 and 390x844: offline fallback on the local server shows the old player screen; against the local API: setup (PIN, both children's pictures), faces, picture grid, wrong pictures message, right pictures to the hub. Nothing cut off, no page errors.
 

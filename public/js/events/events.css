@@ -1,0 +1,86 @@
+/* Christmas event (workstream X). Presents are drawn with shapes only, until present art exists. */
+.xm-hero h1{color:#c81d25}
+.xm-line{flex-wrap:nowrap;align-items:center}
+.xm-line p,.xm-line h2{flex:1;min-width:0}
+.xm-hero .xm-line p{font-size:1.25rem;max-width:none}
+
+/* calendar grid */
+.xm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:560px){.xm-grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+.xm-present{position:relative;aspect-ratio:1;min-height:96px;border:3px solid var(--ink);border-radius:22px;background:#fff;
+  box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;padding:8px;transition:transform .08s,box-shadow .08s}
+.xm-present:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.xm-present.ready{background:#e9fff4}
+.xm-present.today{background:#fff3c4;outline:4px dashed #c81d25;outline-offset:-10px}
+.xm-present.wait .xm-box{filter:grayscale(.75);opacity:.55}
+.xm-present.opened{background:#fffdf5}
+.xm-lock{position:absolute;right:8px;top:6px;font-size:1.4rem}
+.xm-day{position:absolute;left:10px;top:6px;font-family:var(--display);font-weight:800;font-size:1.1rem;opacity:.6}
+.xm-open-pics{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:center}
+.xm-open-pics .xm-pic{font-size:clamp(1.6rem,6vw,2.4rem)}
+
+/* the wrapped box */
+.xm-box{--s:72px;position:relative;display:block;width:var(--s);height:var(--s)}
+.xm-present .xm-box{--s:min(100px,70%)}
+.xm-body{position:absolute;left:6%;right:6%;bottom:0;height:70%;background:var(--wrap);border:3px solid var(--ink);border-radius:8px;
+  background-image:linear-gradient(90deg,transparent 42%,var(--ribbon) 42%,var(--ribbon) 58%,transparent 58%);display:grid;place-items:center}
+.xm-lid{position:absolute;left:0;right:0;top:12%;height:22%;background:var(--wrap);border:3px solid var(--ink);border-radius:8px;z-index:2;
+  background-image:linear-gradient(90deg,transparent 42%,var(--ribbon) 42%,var(--ribbon) 58%,transparent 58%);transform-origin:20% 100%}
+.xm-bow{position:absolute;left:50%;bottom:100%;width:46%;height:70%;transform:translateX(-50%)}
+.xm-bow::before,.xm-bow::after{content:"";position:absolute;bottom:-2px;width:50%;height:100%;background:var(--ribbon);border:3px solid var(--ink);border-radius:50% 50% 10% 50%}
+.xm-bow::before{left:0;transform:rotate(-20deg)}
+.xm-bow::after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.xm-num{font-family:var(--display);font-weight:800;font-size:calc(var(--s) * .3);background:#fff;border:3px solid var(--ink);border-radius:50%;
+  width:1.6em;height:1.6em;display:grid;place-items:center;line-height:1;z-index:1}
+.xm-present .xm-num{font-size:clamp(1rem,4vw,1.4rem)}
+.xm-box.big{--s:min(240px,60vw)}
+.xm-box.wiggle{animation:xm-wiggle 1.6s ease-in-out infinite}
+@keyframes xm-wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}84%{transform:rotate(6deg)}92%{transform:rotate(-3deg)}}
+.xm-box.unwrapping .xm-lid{animation:xm-lid .9s ease-in forwards}
+.xm-box.unwrapping .xm-body{animation:xm-shake .5s ease-in-out}
+@keyframes xm-lid{0%{transform:none}40%{transform:translateY(-30%) rotate(-12deg)}100%{transform:translate(-40%,-220%) rotate(-70deg);opacity:0}}
+@keyframes xm-shake{0%,100%{transform:none}25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
+
+/* opening and welcome stages */
+.xm-stage{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.xm-stage .xm-line{width:100%;justify-content:center}
+.xm-big{border:0;background:none;padding:20px;min-width:200px;min-height:200px;display:grid;place-items:center}
+.xm-big[disabled]{cursor:default}
+.xm-big[hidden],.xm-reveal[hidden]{display:none}
+.xm-big[disabled] .xm-box{filter:grayscale(.6);opacity:.6}
+.xm-reveal{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.xm-prize{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.xm-prize .xm-pic{font-size:clamp(4rem,18vw,6.5rem);line-height:1.1;display:flex;flex-direction:column;align-items:center}
+.xm-pic small{font-family:var(--display);font-weight:800;font-size:.35em}
+.xm-prize.pop{animation:xm-pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes xm-pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.xm-got{font-family:var(--display);font-weight:800;font-size:1.5rem}
+.xm-next{justify-content:center}
+
+.xm-welcome{position:relative;padding-top:8vh}
+.xm-merry{color:#c81d25}
+.xm-stars{font-size:3.2rem}
+.xm-greet{font-size:1.35rem}
+.xm-first{width:100%;max-width:420px}
+.xm-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.xm-snow i{position:absolute;top:-20px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink);opacity:.8;animation:xm-fall 9s linear infinite}
+.xm-snow i:nth-child(odd){width:8px;height:8px;animation-duration:12s}
+.xm-snow i:nth-child(1){left:4%;animation-delay:-1s}.xm-snow i:nth-child(2){left:11%;animation-delay:-5s}
+.xm-snow i:nth-child(3){left:19%;animation-delay:-8s}.xm-snow i:nth-child(4){left:26%;animation-delay:-3s}
+.xm-snow i:nth-child(5){left:34%;animation-delay:-10s}.xm-snow i:nth-child(6){left:41%;animation-delay:-6s}
+.xm-snow i:nth-child(7){left:49%;animation-delay:-2s}.xm-snow i:nth-child(8){left:57%;animation-delay:-9s}
+.xm-snow i:nth-child(9){left:64%;animation-delay:-4s}.xm-snow i:nth-child(10){left:72%;animation-delay:-11s}
+.xm-snow i:nth-child(11){left:79%;animation-delay:-7s}.xm-snow i:nth-child(12){left:86%;animation-delay:-1.5s}
+.xm-snow i:nth-child(13){left:92%;animation-delay:-6.5s}.xm-snow i:nth-child(14){left:97%;animation-delay:-3.5s}
+.xm-welcome .xm-stage{position:relative;z-index:1}
+@keyframes xm-fall{to{transform:translateY(110vh)}}
+
+/* countdown */
+.xm-count{font-family:var(--display);font-weight:800;font-size:clamp(6rem,30vw,10rem);line-height:1;color:#c81d25}
+.xm-sleeps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:2rem}
+.xm-peek{display:flex;gap:18px;justify-content:center}
+
+@media (prefers-reduced-motion:reduce){
+  .xm-box,.xm-lid,.xm-body,.xm-prize,.xm-snow i{animation:none!important}
+  .xm-snow{display:none}
+}

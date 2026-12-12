@@ -164,6 +164,14 @@
     return "on";
   }
 
+  /** True if any of this child's pets is wearing the item, or is painted with it. Worn items stay in
+      the inventory (counts don't change), so other features use this to keep them off sale. */
+  function isWorn(save, key) {
+    const cat = catOf(key);
+    return !!(save && save.pets || []).some(p => (cat === "paint" ? `paint:${p.paint}` === key
+      : ["hat", "eyes", "extra"].includes(cat) && outfitKey(cat, p.outfit && p.outfit[cat]) === key));
+  }
+
   /** Paint a pet (in place). Paint brushes are kept, so a child can always change back. */
   function paintPet(save, pet, key) {
     if (catOf(key) !== "paint" || !(save.inventory[key] > 0)) return false;
@@ -215,7 +223,7 @@
   }
 
   const api = { SETTINGS, CARE_KEYS, clamp, decayCare, applyCare, moodOf, moodLine, moodArt, petLimit, canAdopt, cleanName,
-    makePet, adoptInto, catOf, idOf, outfitKey, activePet, playToy, feed, toggleWear, paintPet, lum, hexToRgb, medianLum, recolour };
+    makePet, adoptInto, catOf, idOf, outfitKey, activePet, playToy, feed, toggleWear, isWorn, paintPet, lum, hexToRgb, medianLum, recolour };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PetLogic = api;
 })(typeof window !== "undefined" ? window : globalThis);

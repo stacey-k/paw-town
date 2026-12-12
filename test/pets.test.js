@@ -96,6 +96,20 @@ test("wearing and painting need the item and can be undone", () => {
   assert.equal(L.paintPet(s, pet, "paint:coral"), true, "the starting brush is kept");
 });
 
+test("isWorn knows what pets are wearing or painted with, across all pets", () => {
+  const s = withPet(); s.petSlots = 2; L.adoptInto(s, "dog", "Rex", T0);
+  s.inventory["hat:crown"] = 1; s.inventory["paint:sky"] = 1;
+  assert.equal(L.isWorn(s, "hat:crown"), false);
+  L.toggleWear(s, s.pets[0], "hat:crown");
+  assert.equal(L.isWorn(s, "hat:crown"), true);
+  assert.equal(s.inventory["hat:crown"], 1, "worn items stay in the inventory");
+  assert.equal(L.isWorn(s, "paint:coral"), true);
+  L.paintPet(s, s.pets[0], "paint:sky"); L.paintPet(s, s.pets[1], "paint:sky");
+  assert.equal(L.isWorn(s, "paint:coral"), false);
+  assert.equal(L.isWorn(s, "food:apple"), false);
+  assert.equal(L.isWorn(null, "hat:crown"), false);
+});
+
 test("adopting respects petSlots, cleans the name and fits the save contract", () => {
   const s = blankSave("b", "Jackson", "🦖", T0);
   assert.equal(L.canAdopt(s), true);

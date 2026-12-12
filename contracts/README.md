@@ -25,3 +25,4 @@ The shared agreements every workstream builds against. They let agents work in p
 ## Changes
 
 - 2026-12-12: first version.
+- 2026-12-12: save.shop.checkedAt (optional) for My shop sales; family settings carry version 1; shell firstScreen hook.

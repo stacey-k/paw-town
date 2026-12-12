@@ -15,7 +15,7 @@
     child: null,           // "a" | "b" while a child is playing
     screens: {},
     tiles: [],
-    hooks: { tick: [], signIn: [], save: [] },
+    hooks: { tick: [], signIn: [], save: [], firstScreen: [] },
     now: () => new Date()
   };
 
@@ -34,7 +34,7 @@
 
   function defaultFamily() {
     return {
-      sound: true, lockGamesUntilMissions: false,
+      version: 1, sound: true, lockGamesUntilMissions: false,
       children: {
         a: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo"], yearLevel: 1 },
         b: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo"], yearLevel: 3 }
@@ -170,6 +170,7 @@
   PT.onClick = function (e) {
     const go = e.target.closest("[data-go]");
     if (go) { PT.sfx("tap"); PT.go(go.dataset.go, go.dataset.args ? JSON.parse(go.dataset.args) : {}); return; }
+    if (e.target.closest("[data-signout]")) { PT.sfx("tap"); PT.signOut(); return; }
     const sp = e.target.closest("[data-say]");
     if (sp) PT.say(sp.dataset.say);
   };
@@ -188,14 +189,18 @@
   PT.signIn = function (child) {
     PT.child = child;
     PT.hooks.signIn.forEach(h => h(child));
+    // a feature may claim the first screen after sign-in (e.g. Christmas morning); first one wins
+    for (const h of PT.hooks.firstScreen) { const s = h(child); if (s) return PT.go(s.screen || s, s.args || {}); }
     PT.go("hub");
   };
+
+  PT.signOut = function () { PT.child = null; PT.go("players"); };
 
   PT.screen("hub", () => {
     const s = PT.me();
     if (!s) return PT.screens.players.render();
     const tiles = PT.tiles.filter(t => !t.show || t.show());
-    return `<div class="top">${PT.backBtn("players", "← Players")}<div>${PT.coinsBar()}</div></div>
+    return `<div class="top"><button class="btn small" data-signout>← Players</button><div>${PT.coinsBar()}</div></div>
       <header class="hero"><h1>Hi ${PT.esc(s.profile.name)}!</h1>${PT.speakBtn(`Hi ${s.profile.name}! Where shall we go?`)}</header>
       <div class="hub-tiles">${tiles.map(t => `<button class="card hub-tile" data-go="${t.screen}"><span class="ico">${t.icon}</span><b>${PT.esc(t.label)}</b></button>`).join("")}</div>`;
   }, () => PT.sayIfOn(`Where shall we go?`));
@@ -205,6 +210,7 @@
     PT.loadSaves();
     await PT.loadContent();
     root.document.addEventListener("click", PT.onClick);
+    if (canSpeak) root.document.body.classList.add("can-speak");
     setInterval(() => PT.hooks.tick.forEach(h => h(PT.now())), 60000);
     PT.go("players");
   };

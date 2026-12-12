@@ -27,6 +27,7 @@ Hub tile order: pets 10, town map 20, my shop 30, missions 40, arcade 50, Christ
 | Grown-up settings | `PT.family` (contracts/family.schema.json); change it, then `PT.persist()` |
 | Every minute | `PT.hooks.tick.push(now => ...)` (care decay, shop sales, time limits) |
 | When a child signs in | `PT.hooks.signIn.push(child => ...)` (catch up care and sales since last visit) |
+| Choose the first screen after sign-in | `PT.hooks.firstScreen.push(child => "screen-name" or { screen, args } or null)`; first non-null wins |
 | After any save | `PT.hooks.save.push(save => ...)` (platform sync) |
 | Dates | `PT.today()` gives "YYYY-MM-DD" in local time; `PT.now()` can be replaced in tests |
 | Escaping | `PT.esc(text)` for anything a child typed (pet names, shop prices) |
@@ -35,5 +36,7 @@ Hub tile order: pets 10, town map 20, my shop 30, missions 40, arcade 50, Christ
 
 - Save shape changes only through the orchestrator (`contracts/save.schema.json` and `save-v2.js`).
 - Never write to `localStorage` yourself; use `PT.update` / `PT.persist`.
+- `body.can-speak` is set when the device can read aloud; 🔊 buttons can rely on it.
+- Content files stay in `content/`; the dev server serves them at `/content/`, and the deploy copies them next to `public/`.
 - Screens must work with no network: content is loaded once at start.
 - The platform workstream replaces the "Who is playing?" screen with picture-password sign-in by re-registering `PT.screen("players", ...)` and calling `PT.signIn(child)` when the pictures match.

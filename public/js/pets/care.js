@@ -112,4 +112,6 @@
   PT.hooks.signIn.push(() => decayAll(true));
 
   root.PetCare = { feed, play, bath, sleep, wear, paint, use, moodNow, decayAll };
+  /** For other workstreams: isWorn(key) is true while one of the playing child's pets wears (or is painted with) it. */
+  root.PTPets = { isWorn: key => L.isWorn(PT.me(), key), activePet: () => L.activePet(PT.me()), use };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -19,9 +19,7 @@ SHOP.toy={label:"Toys",items:{ball:{name:"Ball",price:30,ico:"⚽"},teddy:{name:
 Object.assign(SHOP.food.items.apple,{feed:25});Object.assign(SHOP.food.items.kiwifruit,{feed:25});Object.assign(SHOP.food.items.sandwich,{feed:40});Object.assign(SHOP.food.items.fish,{feed:50});Object.assign(SHOP.food.items.cake,{feed:60});
 const WEAR=["paint","hat","eyes","extra","room"],SHOP_TABS=["rare","paint","hat","eyes","extra","room","furn","toy","food"],HOME_TABS=["care","paint","hat","eyes","extra","room","furn"];
 const RARE=[];for(const c in SHOP)for(const id in SHOP[c].items)if(SHOP[c].items[id].rare)RARE.push(c+":"+id);
-const ARC_CAP=60;
-const ARCADE=[{id:"x-meteor",ico:"☄️",name:"Meteor maths",bl:"Tap the meteor with the right answer",target:[5,8]},{id:"x-gates",ico:"🪂",name:"Sky gates",bl:"Fly through the right answer",target:[4,7]},
-  {id:"x-catch",ico:"🧺",name:"Catch it",bl:"Catch only the right ones",target:[6,10]},{id:"x-hop",ico:"💨",name:"Pet dash",bl:"Jump the rocks, grab the stars",target:[8,14]},{id:"x-whack",ico:"🔨",name:"Bop it",bl:"Bop the right ones before they hide",target:[6,10]}];
+// ARC_CAP, ARCADE: moved to public/js/learn/logic.js (SETTINGS.arcadeDailyCap) and public/js/arcade/action.js
 BADGES.push({id:"saver",ico:"🏦",name:"Super saver",ok:p=>(p.bank||0)>=100},{id:"ace",ico:"🕹️",name:"Arcade ace",ok:p=>(p.count.arcade||0)>=10},{id:"lvl5",ico:"🐾",name:"Pet level 5",ok:p=>petLevel(p)>=5});
 
 function petSVG(pet,size,mood){
@@ -75,26 +73,7 @@ function ensureDay(){
   P.day=t;P.done={};P.bonus=false;P.arc={day:t,coins:0};P.played={};save();
 }
 function petMood(){return P.pet.hunger<30?"hungry":"happy"}
-function award(st,coins,act,perfect){
-  ensureDay();const banners=[],b4s=stickerCount(),b4b=earned(),b4l=petLevel(P);P.stars+=st;
-  if(!act){const room=Math.max(0,ARC_CAP-P.arc.coins),c=Math.min(coins,room);if(c<coins)banners.push("You have won all of today's arcade coins. School still pays!");coins=c;P.arc.coins+=c;P.count.games=(P.count.games||0)+1;P.pet.joy=Math.min(100,P.pet.joy+3)}
-  const t=today();if(P.last!==t){P.streak=P.last===yesterday()?(P.streak||0)+1:1;P.last=t;if(P.streak>1){const b=5*Math.min(P.streak,5);coins+=b;banners.push(`🔥 ${P.streak} days in a row! +${b} coins`)}}
-  if(act){P.rounds++;P.count[act.sub]=(P.count[act.sub]||0)+1;if(perfect)P.count.perfect=(P.count.perfect||0)+1;P.done[act.id]=true;P.pet.xp+=10;P.pet.joy=Math.min(100,P.pet.joy+4);
-    if(!P.bonus&&missionsDone()){P.bonus=true;P.stars+=3;coins+=20;P.count.bonus=(P.count.bonus||0)+1;banners.push("All missions done! +3 stars and +20 coins")}
-    const si=P.rounds/4;if(Number.isInteger(si)&&si<STOPS.length){const s=STOPS[si];banners.push(`${s[1]} You reached ${s[0]}! ${s[2]}`)}}
-  P.coins+=coins;
-  if(petLevel(P)>b4l)banners.push(`${esc(P.pet.name)} grew to level ${petLevel(P)}!`);
-  if(stickerCount()>b4s)banners.push(`New sticker! <span style="font-size:1.8rem">${STICKERS[stickerCount()-1]}</span>`);
-  for(const b of BADGES)if(b.ok(P)&&!b4b.has(b.id))banners.push(`New badge: ${b.ico} ${b.name}`);
-  save();return {banners,coins};
-}
-function arcadeEnd(id,score){
-  const a=ARCADE.find(x=>x.id===id),target=a.target[pid==="a"?0:1],best=P.best[id],isBest=best!=null&&score>best,win=score>=target;
-  if(best==null||score>best)P.best[id]=score;P.count.arcade=(P.count.arcade||0)+1;
-  const r=award(win?1:0,Math.min(30,score*2)+(isBest?5:0),null);
-  viewResult({stars:win?1:0,max:1,coins:r.coins,title:isBest?"New high score!":win?"You did it!":"Good game!",line:`You scored ${score}.${win?"":` Score ${target} to win a star.`}`,again:`data-game="${id}"`,banners:r.banners});
-}
-function startGame(id){if(S.lock&&!missionsDone())return;lastPlace="arcade";game=MAKE[id.slice(2)](id);game.render()}
+// award(), arcadeEnd(), startGame(): moved to public/js/learn/logic.js (finishActivity, arcadeGrant) and public/js/arcade/arcade.js
 function show(html){tick++;if(round||game)html=html.replace("← Home","← Back").replace('data-go="home">Home','data-go="home">Back');$("app").innerHTML=html;window.scrollTo(0,0)}
 
 /* ---------- the world map ---------- */
@@ -125,23 +104,7 @@ function viewHome(){
     <div class="walker">${petSVG(P.pet,64,petMood())}</div></div>
   <div class="row"><button class="btn small" data-read>Read to me: ${P.read?"on":"off"}</button><button class="btn small" data-go="players">Switch player</button></div>`);
 }
-function viewSchool(){
-  round=null;game=null;ensureDay();lastPlace="school";const ms=missions(),left=ms.filter(m=>!P.done[m.id]).length;
-  const actCard=a=>`<button class="act sub-${a.sub}" data-act="${a.id}"><span class="ico">${a.ico}</span><span class="nm">${a.name}</span><span class="bl">${a.bl}</span>
-    ${a.levels===false?"":`<span class="pips" aria-label="Level ${lvl(a.id)} of 3">${[1,2,3].map(i=>`<i class="${i<=lvl(a.id)?"on":""}"></i>`).join("")}</span>`}</button>`;
-  show(`${header(1)}<h1>School</h1>
-  <section class="card"><h3>Today's missions</h3><p style="margin:4px 0 12px">${left?`Finish all three for 3 bonus stars and 20 coins. ${left} to go.`:"All done today. You earned the bonus!"}</p>
-    <div class="missions">${ms.map(m=>`<button class="mission sub-${m.sub} ${P.done[m.id]?"done":""}" data-act="${m.id}"><span class="ico">${m.ico}</span><span class="nm">${m.name}</span><span class="tick">${P.done[m.id]?"✓":""}</span></button>`).join("")}</div></section>
-  ${SUBJECTS.map(([s,label])=>`<section class="sub-${s}"><span class="shelf-title">${label}</span><div class="acts">${ACTS[pid].filter(a=>a.sub===s).map(actCard).join("")}</div></section>`).join("")}`);
-}
-function viewArcade(){
-  round=null;game=null;ensureDay();lastPlace="arcade";const locked=S.lock&&!missionsDone(),left=Math.max(0,ARC_CAP-P.arc.coins);
-  const card=g=>`<button class="act sub-games" data-game="${g.id}" ${locked?"disabled":""}><span class="ico">${g.ico}</span><span class="nm">${g.name}</span><span class="bl">${g.bl}</span>${P.best[g.id]!=null?`<span class="bl"><b>Best: ${P.best[g.id]}</b></span>`:""}</button>`;
-  show(`${header(1)}<h1>Arcade</h1>
-  <p class="talk">${locked?"<b>Finish today's missions at school to open the arcade.</b>":left?`You can still win <b>${left}</b> arcade coins today.`:"You have won all of today's arcade coins. Play for high scores, or earn more at school."}</p>
-  <section class="sub-games"><span class="shelf-title">Action games</span><div class="acts">${ARCADE.map(card).join("")}</div></section>
-  <section class="sub-games"><span class="shelf-title">Puzzle room</span><div class="acts">${GAMES[pid].map(card).join("")}</div></section>`);
-}
+// viewSchool(), viewArcade(): moved to public/js/learn/rounds.js and public/js/arcade/arcade.js
 
 /* ---------- pet home ---------- */
 function stage(size,mood){

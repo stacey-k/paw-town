@@ -1,0 +1,6 @@
+{
+  "name": "paw-town-api",
+  "private": true,
+  "type": "module",
+  "description": "Paw Town save API (Cloudflare Worker). Plain ES modules, no packages."
+}

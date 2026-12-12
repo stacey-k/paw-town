@@ -50,7 +50,6 @@
 .chip{font:inherit;font-size:1rem;min-height:48px;padding:6px 14px;border:3px solid var(--ink);border-radius:99px;background:#fff}
 .chip[aria-pressed="true"]{background:var(--good);font-weight:700}
 .bignum-sm{font-family:var(--display);font-size:1.4rem}
-.note{font-size:.95rem;opacity:.8}
 .scroll{overflow-x:auto}
 table.stats{border-collapse:collapse;width:100%;font-size:1rem}
 table.stats th,table.stats td{border-bottom:2px solid rgba(29,26,57,.15);padding:6px 8px;text-align:left}

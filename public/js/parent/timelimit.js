@@ -6,8 +6,8 @@
 (function (root) {
   const L = root.PTLearn, UI = root.PTUI;
   const BUSY = new Set(["round", "arcade-game", "story-read", "trace"]);          // let these finish
-  const ALLOWED = new Set(["players", "break", "parent-check", "parent", "learn-result"]);
-  const NOT_COUNTED = new Set(["players", "break", "parent-check", "parent"]);
+  const ALLOWED = new Set(["players", "break", "parent-check", "parent", "parent-pics", "learn-result"]);
+  const NOT_COUNTED = new Set(["players", "break", "parent-check", "parent", "parent-pics"]);
 
   const over = () => !!PT.child && !!PT.me() && L.timeUp(PT.family, PT.child, PT.me(), PT.today());
 
@@ -39,7 +39,7 @@
       <div class="row" style="justify-content:center"><h1>Time for a break!</h1>${PT.speakBtn(talk)}</div>
       <p style="font-size:1.25rem">You played for <b>${mins}</b> minutes today.<br>Your coins, pets and stars are all saved.</p>
       <p>Go and play outside, have a drink of water, or give someone a hug. 🌳💧🤗</p>
-      <div class="row" style="justify-content:center"><button class="btn big go" data-go="players">👋 Switch player</button>
+      <div class="row" style="justify-content:center"><button class="btn big go" data-signout="1">👋 Switch player</button>
         <button class="btn big" data-go="parent-check">🔒 Grown-ups</button></div></div>`;
   }, () => { const s = PT.me(); if (s) PT.sayIfOn(`Time for a break, ${s.profile.name}! Your coins and pets are all saved.`); });
 

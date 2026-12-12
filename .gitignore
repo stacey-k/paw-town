@@ -3,3 +3,6 @@ data/*.json
 !data/.gitkeep
 .env
 .DS_Store
+
+# copied from content/ at deploy time (api/deploy/copy-content.js)
+public/content/

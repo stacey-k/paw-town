@@ -5,7 +5,7 @@ const test = require("node:test"), assert = require("node:assert"), fs = require
 const PUB = path.join(__dirname, "..", "public");
 const SCRIPTS = ["js/save-v2.js", "js/shell.js", "js/learn/questions.js", "js/learn/logic.js", "js/learn/ui.js", "js/learn/rounds.js",
   "js/learn/stories-data.js", "js/learn/stories.js", "js/learn/tracing.js", "js/arcade/arcade.js", "js/arcade/action.js", "js/arcade/puzzles.js",
-  "js/arcade/match.js", "js/arcade/snap.js", "js/parent/timelimit.js", "js/parent/parent.js"];
+  "js/arcade/match.js", "js/arcade/snap.js", "js/parent/timelimit.js", "js/parent/pin.js", "js/parent/parent.js"];
 
 function game(now = "2026-12-25T09:00:00") {
   const mem = {};
@@ -79,4 +79,20 @@ test("story time and tracing are switched on once for settings from before they 
   PT.signIn("a");
   assert.ok(PT.family.children.a.subjects.includes("stories") && PT.family.children.a.subjects.includes("writing"));
   assert.deepStrictEqual(PT.family.children.b.subjects, ["maths", "spell"], "a list a grown-up changed is left alone");
+});
+
+test("the grown-up PIN is used when the platform is loaded, with the simple check as a fallback", () => {
+  const { PT, ctx } = game();
+  assert.strictEqual(ctx.PTPin.usePin(), false, "no platform: simple check");
+  let online = false;
+  ctx.PTPlatform = { online: () => online, checkPin: async () => null, state: { pictures: [] } };
+  assert.strictEqual(ctx.PTPin.usePin(), false, "offline: simple check");
+  online = true;
+  assert.strictEqual(ctx.PTPin.usePin(), true);
+  assert.match(ctx.PTPin.section(), /Change PIN/);
+  ctx.PTPin.useSimple();
+  assert.strictEqual(ctx.PTPin.usePin(), false);
+  PT.signIn("a");
+  PT.go("parent");
+  assert.strictEqual(PT.current.name, "parent", "the screen renders even before the check (it then asks for the check)");
 });

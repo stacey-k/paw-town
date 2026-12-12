@@ -4,7 +4,6 @@
 (function (root) {
   const B = root.PTBank, L = root.PTLearn;
   const UI = {};
-  if (root.document && "speechSynthesis" in root) root.document.body.classList.add("can-speak");   // shows PT.speakBtn buttons
 
   /** The playing child's settings from the grown-ups, with safe defaults. */
   UI.kid = () => (PT.family && PT.family.children && PT.family.children[PT.child]) || { dailyMinutes: 0, subjects: [], yearLevel: PT.child === "b" ? 3 : 1 };

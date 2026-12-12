@@ -8,7 +8,7 @@
     ["m", "🌙", "moon"], ["d", "🐶", "dog"], ["g", "🐐", "goat"], ["o", "🐙", "octopus"], ["c", "🐱", "cat"], ["k", "🥝", "kiwi"],
     ["e", "🥚", "egg"], ["u", "☂️", "umbrella"], ["r", "🤖", "robot"], ["h", "🎩", "hat"], ["b", "⚽", "ball"], ["f", "🐟", "fish"],
     ["l", "🦁", "lion"], ["j", "🧃", "juice"], ["v", "🚐", "van"], ["w", "🐋", "whale"], ["x", "📦", "box"], ["y", "🪀", "yo-yo"], ["z", "🦓", "zebra"], ["q", "👑", "queen"]];
-  const SIZE = 600, CELL = 20, GRID = SIZE / CELL, FONT = `400px Andika, "Comic Sans MS", sans-serif`;
+  const SIZE = 600, CELL = 20, GRID = SIZE / CELL, FONT = `500px Andika, "Comic Sans MS", sans-serif`;
   const traceAct = () => L.EXTRAS.find(x => x.id === "trace");
 
   /** Which letters this round: carry on from where the child got to. */
@@ -19,7 +19,7 @@
 
   function drawLetter(ctx, ch, colour) {
     ctx.font = FONT; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = colour; ctx.fillText(ch, SIZE / 2, SIZE * 0.72);
+    ctx.fillStyle = colour; ctx.fillText(ch, SIZE / 2, SIZE * 0.74);
   }
   /** Grid cells the letter covers, read from an off-screen canvas. */
   function letterCells(ch) {
@@ -83,7 +83,7 @@
     const ctx = tr.ctx;
     ctx.clearRect(0, 0, SIZE, SIZE);
     ctx.strokeStyle = "rgba(29,26,57,.15)"; ctx.lineWidth = 3; ctx.setLineDash([14, 12]);
-    for (const y of [SIZE * 0.72, SIZE * 0.42]) { ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(SIZE - 20, y); ctx.stroke(); }
+    for (const y of [SIZE * 0.74, SIZE * 0.36]) { ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(SIZE - 20, y); ctx.stroke(); }
     ctx.setLineDash([]);
     drawLetter(ctx, tr.ch, "rgba(29,26,57,.16)");
   }

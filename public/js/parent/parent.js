@@ -32,14 +32,16 @@
     sum = { text: `${a} × ${b} + ${c}`, ans: a * b + c };
     return `${UI.top("hub")}<div class="card center adult-check" id="adult">
       <div class="row" style="justify-content:center"><h2>This part is for grown-ups</h2>${PT.speakBtn("This part is for grown-ups. Please ask a grown-up to help.")}</div>
+      ${root.PTPin && root.PTPin.usePin() ? root.PTPin.box() + `<p class="fb" id="fb" aria-live="polite"></p></div>` : `
       <p>Press and hold the button for ${S.adultHoldSeconds} seconds.</p>
       <button class="btn big hold-btn" id="hold" aria-label="Press and hold for ${S.adultHoldSeconds} seconds"><span class="hold-fill" id="holdfill"></span><span class="hold-label">🔒 Hold me</span></button>
       <p>Or answer this: <b>${sum.text} = ?</b></p>
       <div class="row" style="justify-content:center"><input class="adult-input" id="adultans" type="number" inputmode="numeric" aria-label="Answer">
-        <button class="btn go" data-adult="1">OK</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+        <button class="btn go" data-adult="1">OK</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`}`;
   }, () => {
     if (adultOk()) return PT.go("parent");
     PT.sayIfOn("This part is for grown-ups.");
+    if (root.PTPin && root.PTPin.usePin()) return root.PTPin.wire(UI.$("adult"), pass, () => PT.go("parent-check"));
     const hold = UI.$("hold"), fill = UI.$("holdfill"), box = UI.$("adult");
     let timer = null;
     const stop = () => { clearTimeout(timer); timer = null; fill.style.transition = "width .15s"; fill.style.width = "0"; };
@@ -78,7 +80,7 @@
       <div class="scroll"><table class="stats"><tr><th></th><th>Right first time</th><th>Answered</th><th>Rounds</th></tr>${rows}</table></div>
       <h3>Daily time limit</h3><div class="row">${MINUTES.map(m => `<button class="chip" data-mins="${k}:${m}" aria-pressed="${c.dailyMinutes === m}">${m ? m + " min" : "No limit"}</button>`).join("")}</div>
       <h3>Year level</h3><div class="row"><button class="btn small" data-year="${k}:-1" aria-label="Year down">−</button><b class="bignum-sm">Year ${c.yearLevel}</b>
-        <button class="btn small" data-year="${k}:1" aria-label="Year up">+</button><span class="note">${c.yearLevel <= 1 ? "Uses the Year 0 to 1 activities" : "Uses the Years 2 to 4 activities"}</span></div>
+        <button class="btn small" data-year="${k}:1" aria-label="Year up">+</button><span class="hint">${c.yearLevel <= 1 ? "Uses the Year 0 to 1 activities" : "Uses the Years 2 to 4 activities"}</span></div>
       <h3>Subjects</h3><div class="row">${chips}</div></section>`;
   }
 
@@ -89,7 +91,7 @@
       <section class="card"><h3>Family settings</h3><div class="row" style="margin-top:8px">
         <button class="btn small" data-fam="sound">Sound: ${onOff(f.sound)}</button>
         <button class="btn small" data-fam="lock">Games wait until missions are done: ${onOff(f.lockGamesUntilMissions)}</button></div></section>
-      ${childCard("a")}${childCard("b")}
+      ${childCard("a")}${childCard("b")}${root.PTPin ? root.PTPin.section() : ""}
       <details class="card"><summary>How Paw Town teaches</summary><ul>
         <li><b>Year 0 to 1:</b> counting to 20, adding and taking away within 10, making 10, doubles, letter sounds, rhyme, reading and spelling short words, sight words, patterns, shapes, story listening and letter tracing.</li>
         <li><b>Years 2 to 4:</b> addition and subtraction to 100, the 2, 5, 10 and 3 times tables, place value to 1,000, time, NZ money, halves and quarters, tricky words, word endings, homophones and reading comprehension.</li>
@@ -98,7 +100,9 @@
         <li>"Right first time" counts answers got right on the first try. When the time limit is reached the child sees a friendly break screen; nothing is lost.</li></ul></details></div>`;
   }, () => {
     if (!adultOk()) return PT.go("parent-check");
-    UI.$("parent-root").addEventListener("click", onClick);
+    const host = UI.$("parent-root");
+    host.addEventListener("click", onClick);
+    if (root.PTPin) root.PTPin.wireSection(host, () => PT.go("parent"));
   });
 
   function onClick(e) {
@@ -115,7 +119,8 @@
       c.subjects = on ? c.subjects.filter(x => x !== sub) : ALL_SUBJECTS.map(x => x[0]).filter(x => x === sub || c.subjects.includes(x));
     } else return;
     PT.persist(); PT.sfx("tap");
+    if (root.PTPin) root.PTPin.saveFamily();
     const y = root.scrollY; PT.go("parent"); root.scrollTo && root.scrollTo(0, y);
   }
-  root.PTParent = { addNewSubjects };
+  root.PTParent = { addNewSubjects, adultOk };
 })(window);

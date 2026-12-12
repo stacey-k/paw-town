@@ -15,7 +15,25 @@
 <div class="wrap" id="app"></div>
 <script src="js/save-v2.js"></script>
 <script src="js/shell.js"></script>
+<!-- events (workstream X): Christmas event engine, calendar and Christmas morning -->
+<link rel="stylesheet" href="js/events/events.css">
+<script src="js/events/engine.js"></script>
+<script src="js/events/calendar.js"></script>
+<script src="js/events/welcome.js"></script>
+<!-- /events -->
+<!-- platform: picture sign-in and save sync (falls back to local play when offline) -->
+<script src="js/sync.js"></script>
+<!-- /platform -->
 <!-- feature scripts (each workstream adds its own here) -->
+<!-- world: town map, NPC shops, Pip's quests, My shop (ws/world) -->
+<link rel="stylesheet" href="js/world/world.css">
+<script src="js/world/logic.js"></script>
+<script src="js/world/ui.js"></script>
+<script src="js/world/quests.js"></script>
+<script src="js/world/shops.js"></script>
+<script src="js/world/myshop.js"></script>
+<script src="js/world/map.js"></script>
+<!-- /world -->
 <script src="art/manifest.js"></script>
 <!-- learning, arcade and grown-ups (ws/learn) -->
 <script src="js/learn/questions.js"></script>
@@ -31,6 +49,7 @@
 <script src="js/arcade/match.js"></script>
 <script src="js/arcade/snap.js"></script>
 <script src="js/parent/timelimit.js"></script>
+<script src="js/parent/pin.js"></script>
 <script src="js/parent/parent.js"></script>
 <!-- end ws/learn -->
 <script src="js/boot.js"></script>

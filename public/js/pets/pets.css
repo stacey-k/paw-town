@@ -1,0 +1,95 @@
+/* Pets and inventory screens. Same sticker-book look as style.css: ink outlines, hard shadows, big targets. */
+.pp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pp-head h1,.pp-head h2{flex:1;min-width:0}
+.pp-head .btn.small{min-height:48px;min-width:48px}
+.pp-panel{display:flex;flex-direction:column;gap:14px}
+.pp-big{font-size:4rem;text-align:center;line-height:1.1}
+.pp-empty{font-size:1.15rem;text-align:center}
+.pp-line{font-family:var(--display);font-weight:800;font-size:1.25rem;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px}
+
+/* adopt */
+.pp-species-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.pp-species{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--paper);border:3px solid var(--ink);border-radius:22px;
+  box-shadow:0 5px 0 var(--ink);padding:10px 8px 8px;min-height:180px;transition:transform .08s}
+.pp-species img{width:100%;height:150px;object-fit:contain;display:none}
+.pp-species.has-pic img{display:block}
+.pp-species .pp-emoji{font-size:5rem;line-height:150px;height:150px}
+.pp-species.has-pic .pp-emoji{display:none}
+.pp-species b{font-family:var(--display);font-size:1.5rem;line-height:1}
+.pp-species.on{background:#fff;outline:5px solid var(--good);outline-offset:-3px;transform:translateY(-3px)}
+.pp-species:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.pp-name-box input{font:inherit;font-size:1.6rem;font-family:var(--display);font-weight:800;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;width:100%;background:#fff;min-height:60px}
+.pp-names .btn.small{min-height:48px}
+
+/* switcher */
+.pp-switch{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+.pp-thumb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:96px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:6px 4px}
+.pp-thumb img{width:64px;height:64px;object-fit:contain;display:none}
+.pp-thumb.has-pic img{display:block}
+.pp-thumb.has-pic .pp-thumb-emoji{display:none}
+.pp-thumb-emoji,.pp-plus{font-size:2.6rem;line-height:64px;height:64px}
+.pp-thumb b{font-family:var(--display);font-size:1rem;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-thumb.on{background:#fff;outline:4px solid var(--good);outline-offset:-2px}
+.pp-add{border-style:dashed}
+
+/* stage */
+.pp-stage{display:flex;flex-direction:column;gap:12px;background:linear-gradient(#bfe9ff 0 64%,#8fdc7a 64%);padding:14px}
+.pp-namebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pp-namebar h1{font-size:clamp(2rem,8vw,3rem);overflow-wrap:anywhere}
+.pp-pet{position:relative;display:flex;justify-content:center;align-items:flex-end;height:clamp(260px,46vh,500px)}
+.pp-pet canvas{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;transition:filter .4s,transform .4s;transform-origin:50% 100%}
+.mood-excited .pp-pet canvas{animation:pp-bounce .5s ease 3}
+.mood-sleepy .pp-pet canvas{filter:saturate(.6) brightness(.92);transform:rotate(-4deg)}
+.mood-sad .pp-pet canvas{filter:saturate(.75);transform:scale(.96)}
+.mood-grubby .pp-pet canvas{filter:sepia(.45) saturate(.8)}
+.mood-hungry .pp-pet canvas{transform:scale(.97)}
+.pp-need{position:absolute;top:6%;right:8%;font-size:3rem;background:#fff;border:3px solid var(--ink);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;
+  box-shadow:0 4px 0 var(--ink);animation:pp-float 2.4s ease-in-out infinite}
+.pp-need[hidden]{display:none}
+.pp-say{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px}
+.pp-say p{flex:1;font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.15}
+.pp-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;background:rgba(255,253,245,.92);border:3px solid var(--ink);border-radius:18px;padding:10px 12px}
+.pp-bar{display:flex;align-items:center;gap:8px}
+.pp-bar-ico{font-size:1.8rem;width:38px;text-align:center;flex:none}
+.pp-track{flex:1;height:26px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.pp-fill{display:block;height:100%;border-radius:99px;transition:width .6s}
+.pp-bar.low .pp-bar-ico{animation:pp-wiggle 1s ease-in-out infinite}
+
+/* actions */
+.pp-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pp-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;background:var(--paper);border:3px solid var(--ink);border-radius:20px;
+  box-shadow:0 5px 0 var(--ink);padding:8px 4px;transition:transform .08s}
+.pp-act span{font-size:2.4rem;line-height:1.1}
+.pp-act b{font-family:var(--display);font-size:1.1rem;line-height:1}
+.pp-act:active,.pp-item:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+
+/* items (picker and bag) */
+.pp-panel[hidden]{display:none}
+.pp-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.pp-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:118px;background:#fff;border:3px solid var(--ink);border-radius:18px;
+  box-shadow:0 4px 0 var(--ink);padding:8px 6px;text-align:center}
+.pp-item b{font-family:var(--display);font-size:1.05rem;line-height:1.05}
+.pp-item.on{background:#dff8ea;outline:4px solid var(--good);outline-offset:-2px}
+.pp-ico{font-size:3rem;line-height:64px;height:64px;display:grid;place-items:center}
+.pp-ico img{width:64px;height:64px;object-fit:contain}
+.pp-swatch{display:block;flex:none;width:58px;height:58px;margin:3px;border:3px solid var(--ink);border-radius:50%;box-shadow:inset -8px -8px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.35)}
+.pp-count{position:absolute;top:-10px;right:-8px;font-style:normal;font-family:var(--display);font-weight:800;background:var(--sun);border:3px solid var(--ink);border-radius:99px;min-width:36px;height:36px;display:grid;place-items:center;padding:0 6px}
+.pp-inv{box-shadow:none}
+.pp-inv:active{transform:none}
+.pp-inv-pic{background:none;border:0;padding:0;min-width:64px;min-height:64px}
+.pp-use{width:100%;margin-top:auto;min-height:48px}
+.pp-use:disabled{opacity:.55;cursor:default}
+
+@keyframes pp-bounce{40%{transform:translateY(-18px) scale(1.03)}}
+@keyframes pp-float{50%{transform:translateY(-8px)}}
+@keyframes pp-wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@media (max-width:520px){
+  .pp-acts{grid-template-columns:repeat(4,1fr);gap:8px}
+  .pp-act{min-height:84px}
+  .pp-act span{font-size:2rem}
+  .pp-act b{font-size:.95rem}
+  .pp-bars{grid-template-columns:1fr}
+  .pp-species-grid{grid-template-columns:repeat(2,1fr)}
+  .pp-items{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.pp-need,.pp-bar.low .pp-bar-ico,.mood-excited .pp-pet canvas{animation:none}}

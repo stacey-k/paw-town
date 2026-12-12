@@ -40,3 +40,8 @@ Hub tile order: pets 10, town map 20, my shop 30, missions 40, arcade 50, Christ
 - Content files stay in `content/`; the dev server serves them at `/content/`, and the deploy copies them next to `public/`.
 - Screens must work with no network: content is loaded once at start.
 - The platform workstream replaces the "Who is playing?" screen with picture-password sign-in by re-registering `PT.screen("players", ...)` and calling `PT.signIn(child)` when the pictures match.
+
+## Hooks added 12 Dec
+
+- `PT.hooks.beforeGo.push((name, args) => "other-screen" or null)`: send the child somewhere else before a screen shows (the time limit uses it).
+- `PT.rollDay()` runs on sign-in and every minute. Once a day it sets `save.daily.day` and zeroes `arcadeCoins` and `minutesPlayed`, then calls `PT.hooks.newDay` hooks with `(save, today)` inside the same update. Don't reset `daily` counters yourself.

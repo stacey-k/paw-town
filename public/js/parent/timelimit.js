@@ -22,12 +22,8 @@
   }
   PT.hooks.tick.push(tick);
 
-  // Send any new screen to the break screen once time is up. (Asked in NOTES.md for a PT.hooks.beforeGo in the shell.)
-  const go = PT.go;
-  PT.go = function (name, args) {
-    if (!ALLOWED.has(name) && over()) return go.call(PT, "break", {});
-    return go.call(PT, name, args);
-  };
+  // Send any new screen to the break screen once time is up.
+  PT.hooks.beforeGo.push(name => (!ALLOWED.has(name) && over() ? "break" : null));
 
   PT.screen("break", () => {
     const s = PT.me();

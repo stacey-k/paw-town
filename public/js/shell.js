@@ -15,7 +15,7 @@
     child: null,           // "a" | "b" while a child is playing
     screens: {},
     tiles: [],
-    hooks: { tick: [], signIn: [], save: [], firstScreen: [] },
+    hooks: { tick: [], signIn: [], save: [], firstScreen: [], beforeGo: [], newDay: [] },
     now: () => new Date()
   };
 
@@ -36,8 +36,8 @@
     return {
       version: 1, sound: true, lockGamesUntilMissions: false,
       children: {
-        a: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo"], yearLevel: 1 },
-        b: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo"], yearLevel: 3 }
+        a: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo", "stories", "writing"], yearLevel: 1 },
+        b: { dailyMinutes: 0, subjects: ["maths", "spell", "puzzle", "science", "reo", "stories"], yearLevel: 3 }
       },
       gifts: { maxCoinsPerDay: 100, approveOver: 50 }
     };
@@ -150,6 +150,8 @@
 
   PT.current = null;
   PT.go = function (name, args = {}) {
+    // a feature may send the child elsewhere instead (e.g. the time limit's break screen)
+    for (const h of PT.hooks.beforeGo) { const r = h(name, args); if (r) { name = r.screen || r; args = r.args || {}; break; } }
     const sc = PT.screens[name] || PT.screens.hub;
     const app = root.document && root.document.getElementById("app");
     PT.current = { name, args };
@@ -188,10 +190,22 @@
 
   PT.signIn = function (child) {
     PT.child = child;
+    PT.rollDay();
     PT.hooks.signIn.forEach(h => h(child));
     // a feature may claim the first screen after sign-in (e.g. Christmas morning); first one wins
     for (const h of PT.hooks.firstScreen) { const s = h(child); if (s) return PT.go(s.screen || s, s.args || {}); }
     PT.go("hub");
+  };
+
+  /** Start a new day for the playing child once: zero the daily counters, then run newDay hooks. */
+  PT.rollDay = function () {
+    const s = PT.me(), today = PT.today();
+    if (!s || s.daily.day === today) return false;
+    PT.update(x => {
+      x.daily = Object.assign(x.daily, { day: today, arcadeCoins: 0, minutesPlayed: 0 });
+      PT.hooks.newDay.forEach(h => h(x, today));
+    });
+    return true;
   };
 
   PT.signOut = function () { PT.child = null; PT.go("players"); };
@@ -211,7 +225,7 @@
     await PT.loadContent();
     root.document.addEventListener("click", PT.onClick);
     if (canSpeak) root.document.body.classList.add("can-speak");
-    setInterval(() => PT.hooks.tick.forEach(h => h(PT.now())), 60000);
+    setInterval(() => { PT.rollDay(); PT.hooks.tick.forEach(h => h(PT.now())); }, 60000);
     PT.go("players");
   };
 

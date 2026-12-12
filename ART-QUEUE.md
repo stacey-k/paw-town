@@ -4,7 +4,7 @@ About 8 AI pictures a day fit in Hugging Face's free allowance. Work top to bott
 
 ## Done
 - [x] Cat, dog, bunny, fox and bear bases (gate A, 12 Dec), with paint masks made locally
-- [ ] S to choose the dog: `pets/dog/base.png` (tail right) or `pets/dog/base-alt.png` (tail left)
+- [x] Dog: option A (tail on the right) chosen by S
 
 ## Day 2: moods (edit from base)
 - [ ] hungry and excited for cat, dog, bunny, fox (8)

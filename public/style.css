@@ -291,3 +291,9 @@ canvas.arc{width:100%;max-width:400px;border:3px solid var(--ink);border-radius:
 .itemico{font-size:2.6rem;line-height:1.2;display:grid;place-items:center;width:72px;height:72px}
 .furn img{width:52px;height:52px;object-fit:contain;display:block}
 .wheel span img{width:30px;height:30px}
+
+/* shell: hub tiles */
+.hub-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.hub-tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:130px;justify-content:center;font:inherit;font-size:1.15rem;cursor:pointer;background:#fff}
+.hub-tile .ico{font-size:3.2rem;line-height:1}
+button.card.player{font:inherit;cursor:pointer;text-align:center}

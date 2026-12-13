@@ -13,6 +13,11 @@ About 8 AI pictures a day fit in Hugging Face's free allowance. Work top to bott
   - Dog hungry: rejected by S (drool looked gross). Redo as sad: big glossy sad eyes, brows tilted up, small frown, no drool or tears.
   - Bunny hungry: tried, rejected (edit cropped the feet). Bunny excited, fox hungry, fox excited: not made yet (free GPU allowance ran out).
 
+## New pet: snake (asked for by one of the boys)
+- [ ] Snake base and paint mask: made, awaiting S (13 Dec). Base made by S in Gemini; mask covers the green scales only, the yellow belly stays.
+- [ ] Snake hungry (sad face) and excited (2)
+- Pets workstream needs to add the snake to content/species.json (see NOTES.md).
+
 ## Day 3
 - [ ] hungry and excited for bear (2)
 - [ ] Tilly, general store (1)

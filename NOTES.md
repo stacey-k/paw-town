@@ -261,3 +261,10 @@ Played in headless Chromium at 820x1180 and 390x844: hub, Missions, a full round
 - **World:** progress calls use `PTWorld.progress(goal, amount, target)`: `school-round`, `subject-round` (target = subject, including `stories` and `writing`), `perfect-round`, `arcade-play` (target = game id) and `arcade-score` (amount = score, target = game id). New arcade game ids for quests: `x-smash`, `x-snap`.
 - **Pets:** arcade games draw `art/<species.art.base>` for the active pet. If you want a different picture (e.g. the `happy` mood), say so.
 - No contract changes needed. Learning uses only existing fields: `learning.*`, `daily.arcadeCoins`, `daily.minutesPlayed`, `learning.best` for story and game scores, and `learning.count.arcade/games/bonus/perfect`.
+
+## Art, 13 Dec: new pet, snake (for the pets workstream)
+- One of the boys asked for a snake. Base and paint mask are at public/art/pets/snake/base.png and mask.png (641 x 900), awaiting S.
+- It needs a species entry in content/species.json. It has no arms or legs, but every outfit slot (head, eyes, neck, back) still fits.
+- Suggested anchors, measured from the picture: head x 0.57 y 0.03 w 0.65; eyes x 0.57 y 0.20 w 0.5; neck x 0.55 y 0.38 w 0.3; back x 0.6 y 0.7 w 0.8.
+- Its mask was made by hand, not with tools/art/make-mask.py: the tool picks the yellow belly as the main colour. The mask covers green hues only.
+- Mood faces (hungry, excited) do not exist yet; the game falls back to the base.

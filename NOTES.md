@@ -268,3 +268,8 @@ Played in headless Chromium at 820x1180 and 390x844: hub, Missions, a full round
 - Suggested anchors, measured from the picture: head x 0.57 y 0.03 w 0.65; eyes x 0.57 y 0.20 w 0.5; neck x 0.55 y 0.38 w 0.3; back x 0.6 y 0.7 w 0.8.
 - Its mask was made by hand, not with tools/art/make-mask.py: the tool picks the yellow belly as the main colour. The mask covers green hues only.
 - Mood faces (hungry, excited) do not exist yet; the game falls back to the base.
+
+## Art, 13 Dec: pet line-up change (for the pets workstream)
+- S decided the five pets are now cat, dog, bunny, snake and lion. Fox and bear are dropped (one boy asked for a snake, the other for a lion).
+- Please add snake and lion to content/species.json and take fox and bear out of what children can adopt. Their art stays under public/art/pets/fox and bear for now.
+- Lion art is not made yet (S is making the base in Gemini); until it exists the game needs its placeholder.

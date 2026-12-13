@@ -8,7 +8,8 @@ About 8 AI pictures a day fit in Hugging Face's free allowance. Work top to bott
 
 ## Day 2: moods (edit from base)
 - [ ] hungry and excited for cat, dog, bunny, fox (8)
-  - Cat hungry, cat excited, dog hungry, dog excited: made, awaiting S (13 Dec). Dog hungry may read too happy; dog right ear slightly clipped.
+  - Cat excited, dog excited: made, awaiting S (13 Dec). Dog right ear slightly clipped.
+  - Cat hungry, dog hungry: rejected by S (drool looked gross). Redo as sad: big glossy sad eyes, brows tilted up, small frown, no drool or tears.
   - Bunny hungry: tried, rejected (edit cropped the feet). Bunny excited, fox hungry, fox excited: not made yet (free GPU allowance ran out).
 
 ## Day 3

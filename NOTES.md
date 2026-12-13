@@ -273,3 +273,5 @@ Played in headless Chromium at 820x1180 and 390x844: hub, Missions, a full round
 - S decided the five pets are now cat, dog, bunny, snake and lion. Fox and bear are dropped (one boy asked for a snake, the other for a lion).
 - Please add snake and lion to content/species.json and take fox and bear out of what children can adopt. Their art stays under public/art/pets/fox and bear for now.
 - Lion art is not made yet (S is making the base in Gemini); until it exists the game needs its placeholder.
+- Lion base and mask now exist: public/art/pets/lion/base.png and mask.png (720 x 900), awaiting S. Mask made by hand (golden fur only; make-mask.py paints the mane and tummy too).
+- Suggested lion anchors, measured from the picture: head x 0.5 y 0.03 w 0.55; eyes x 0.5 y 0.32 w 0.45; neck x 0.5 y 0.59 w 0.35; back x 0.5 y 0.65 w 0.7.

@@ -22,7 +22,7 @@ S swapped two pets so each boy gets the one he asked for: snake and lion in, fox
 - Pets workstream needs to add the snake to content/species.json (see NOTES.md).
 
 ## New pet: lion (asked for by one of the boys)
-- [ ] Lion base (S making in Gemini), then paint mask
+- [ ] Lion base and paint mask: made, awaiting S (13 Dec). Base made by S in Gemini; mask covers the golden fur only, mane, face, tummy and paws stay.
 - [ ] Lion hungry (sad face) and excited (2)
 
 ## Day 3

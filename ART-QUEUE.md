@@ -19,7 +19,7 @@ S switched the pet style from bold cartoon to a soft "cozy game" 3D look. Pipeli
 - [ ] Cat (3D) base
 - [ ] Dog (3D) base
 - [ ] Bunny (3D) base
-- [ ] Snake (3D) base
+- [ ] Snake (3D): base and mask made, awaiting S (13 Dec)
 - [ ] Then hungry (sad face) and excited for all five, as edits of the new 3D bases
 
 ## Pet line-up change (13 Dec)

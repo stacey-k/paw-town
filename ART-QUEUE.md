@@ -7,13 +7,14 @@ About 8 AI pictures a day fit in Hugging Face's free allowance. Work top to bott
 - [x] Dog: option A (tail on the right) chosen by S
 
 ## Day 2: moods (edit from base)
+Mood faces are being made with a different AI, not by the daily Hugging Face run. The daily run skips every mood item.
 - [ ] hungry and excited for cat, dog, bunny, fox (8)
   - Cat excited, dog excited: made, awaiting S (13 Dec). Dog right ear slightly clipped.
   - Cat hungry, dog hungry: rejected by S (drool looked gross). Redo as sad: big glossy sad eyes, brows tilted up, small frown, no drool or tears.
   - Bunny hungry: tried, rejected (edit cropped the feet). Bunny excited, fox hungry, fox excited: not made yet (free GPU allowance ran out).
 
 ## Day 3
-- [ ] hungry and excited for bear (2)
+- [ ] hungry and excited for bear (2): different AI, daily run skips
 - [ ] Tilly, general store (1)
 - [ ] Bruno, outfit shop (1)
 - [ ] Mabel, home shop (1)

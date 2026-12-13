@@ -275,3 +275,4 @@ Played in headless Chromium at 820x1180 and 390x844: hub, Missions, a full round
 - Lion art is not made yet (S is making the base in Gemini); until it exists the game needs its placeholder.
 - Lion base and mask now exist: public/art/pets/lion/base.png and mask.png (720 x 900), awaiting S. Mask made by hand (golden fur only; make-mask.py paints the mane and tummy too).
 - Suggested lion anchors, measured from the picture: head x 0.5 y 0.03 w 0.55; eyes x 0.5 y 0.32 w 0.45; neck x 0.5 y 0.59 w 0.35; back x 0.5 y 0.65 w 0.7.
+- 13 Dec: pet art style is changing to soft 3D (S's decision). The lion base is now the 3D one, 639 x 900; updated anchors: head x 0.5 y 0.02 w 0.5; eyes x 0.52 y 0.25 w 0.4; neck x 0.5 y 0.5 w 0.35; back x 0.5 y 0.6 w 0.7. Other pets' bases (and so their anchors) will be replaced as S makes them.

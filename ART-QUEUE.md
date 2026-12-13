@@ -13,6 +13,15 @@ About 8 AI pictures a day fit in Hugging Face's free allowance. Work top to bott
   - Dog hungry: rejected by S (drool looked gross). Redo as sad: big glossy sad eyes, brows tilted up, small frown, no drool or tears.
   - Bunny hungry: tried, rejected (edit cropped the feet). Bunny excited: not made yet (free GPU allowance ran out).
 
+## Style change (13 Dec): soft cozy 3D
+S switched the pet style from bold cartoon to a soft "cozy game" 3D look. Pipeline per pet: S makes it in Gemini, erases the background in Procreate, exports PNG; then fix eye-shine holes and ground shadow, scale to 900 px tall, hand-made paint mask (fur colour only). The bold cartoon bases and their mood faces below will be replaced; do not make more moods from the old cartoon bases.
+- [ ] Lion (3D): base and mask made, awaiting S (13 Dec)
+- [ ] Cat (3D) base
+- [ ] Dog (3D) base
+- [ ] Bunny (3D) base
+- [ ] Snake (3D) base
+- [ ] Then hungry (sad face) and excited for all five, as edits of the new 3D bases
+
 ## Pet line-up change (13 Dec)
 S swapped two pets so each boy gets the one he asked for: snake and lion in, fox and bear out. Fox and bear art stays in the repo but is not worked on.
 
